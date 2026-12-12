@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pragma IDE by CredVault — The coding agent you can trust</title>
+<meta name="description" content="Pragma is CredVault's agentic development environment and trust layer for coding agents. Policy on every tool call, secrets kept out of transcripts, a tamper-evident audit log, and models that run on your own box." />
+<link rel="icon" href="assets/brand/pragma-mark-light.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#f6f5f1" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pragma IDE by CredVault — The coding agent you can trust" />
+<meta property="og:description" content="An agentic IDE and trust layer for coding agents: policy on every tool call, secrets kept out of transcripts, a tamper-evident audit log." />
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<!-- Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4
+     macrostructure: Workbench · genre: editorial × modern-minimal (dev tool)
+     theme: custom tuned to Pragma/CredVault brand — paper #f6f5f1 · ink #1c1b19 · accent deep green #1f5e4b
+     studied DNA: town.com (warm paper, serif display, hand-drawn illustration, pill nav, dark trust section) + cursor.com (download-first hero, IDE tour, feature triad)
+     audience: engineers/teams using coding agents · use: download Pragma IDE / understand the trust layer · tone: warm editorial, quiet confidence -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+    --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --color-paper:#f6f5f1;
+    --color-paper-2:#efece2;
+    --color-panel:#fffdf8;
+    --color-ink:#1c1b19;
+    --color-muted:#6b6860;
+    --color-line:#e4e1d8;
+    --color-accent:#1f5e4b;
+    --color-accent-bright:#5fb592;
+    --color-accent-wash:#e3eee7;
+    --color-warn:#9a3b1b;
+    --color-warn-wash:#f7e8e0;
+    --color-ochre:#a8792a;
+    --color-dark:#141412;
+    --color-dark-panel:#1f1f1b;
+    --color-dark-line:#2e2d29;
+    --color-cream:#ecebe6;
+    --radius-card:22px;
+    --radius-btn:12px;
+    --shadow-lift:0 24px 60px -24px rgba(28,27,25,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--color-paper);color:var(--color-ink);
+    font-family:var(--font-sans);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--color-accent);color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:6px}
+  figure.demo :focus-visible,.policy-card :focus-visible,.install :focus-visible,.trust :focus-visible,footer :focus-visible{outline-color:var(--color-accent-bright)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--color-ink);color:var(--color-paper);padding:10px 16px;z-index:60;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  h1,h2,h3{font-family:var(--font-display);font-style:normal;font-weight:500;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+  h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04}
+  h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1}
+  h3{font-size:1.25rem;line-height:1.25}
+  p{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--color-accent);
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--color-accent)}
+  .lead{color:var(--color-muted);font-size:1.12rem;max-width:38em}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--font-sans);font-size:1rem;font-weight:500;text-decoration:none;cursor:pointer;
+    padding:13px 24px;border-radius:var(--radius-btn);border:1px solid var(--color-ink);
+    background:var(--color-ink);color:var(--color-paper);
+    transition:transform .18s ease,background-color .18s ease,color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--color-accent);border-color:var(--color-accent)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--color-ink);border-color:#c9c5b8}
+  .btn.ghost:hover{background:var(--color-panel);border-color:var(--color-ink);color:var(--color-ink)}
+  .btn.small{padding:9px 18px;font-size:.92rem}
+
+  /* ---------- announcement + nav (Town pill pattern) ---------- */
+  .topbar{background:var(--color-ink);color:var(--color-cream);text-align:center;font-size:.85rem;padding:9px 16px}
+  .topbar a{color:var(--color-accent-bright);text-decoration:none;font-weight:600}
+  .topbar a:hover{text-decoration:underline}
+  header.nav{
+    position:sticky;top:12px;z-index:50;margin:14px auto 0;max-width:1180px;padding:0 24px;
+  }
+  .navbar{
+    display:flex;align-items:center;gap:8px;background:var(--color-panel);
+    border:1px solid var(--color-line);border-radius:16px;padding:8px 10px 8px 16px;
+    box-shadow:0 10px 30px -18px rgba(28,27,25,.35);
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.06em;font-size:1.05rem;flex:none}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;background:var(--color-accent);color:#fff;
+    display:grid;place-items:center;font-family:var(--font-display);font-size:1rem;
+  }
+  .brand-mark{width:30px;height:30px;flex:none}
+  .os-ico{width:18px;height:18px;flex:none}
+  .dl-mark{width:54px;height:54px;margin:0 auto 18px}
+  .brand small{display:block;font-size:.62rem;letter-spacing:.18em;color:var(--color-muted);font-weight:600}
+  nav.links{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{
+    text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:9px;color:var(--color-ink);white-space:nowrap;
+  }
+  nav.links a:hover{background:var(--color-paper-2)}
+  .nav-cta{display:flex;align-items:center;gap:10px;flex:none}
+  .signin{text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 6px}
+  .signin:hover{color:var(--color-accent)}
+
+  /* ---------- hero (Town centered serif + edge illustration) ---------- */
+  .hero{position:relative;text-align:center;padding-block:84px 30px;overflow:hidden}
+  .hero-art{position:absolute;top:118px;width:min(172px,17vw);height:min(250px,28vw);object-fit:cover;border-radius:14px;pointer-events:none;opacity:.97;z-index:0;
+    -webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 56%, transparent 98%);
+    mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 56%, transparent 98%)}
+  .hero-art.left{left:6px}
+  .hero-art.right{right:6px}
+  .hero-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+  .hero h1{margin:18px 0 22px}
+  .hero h1 .accentword{color:var(--color-accent)}
+  .hero .lead{margin:0 auto}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .hero-micro{
+    display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:24px;
+    color:var(--color-muted);font-size:.9rem;
+  }
+  .hero-micro span{display:inline-flex;align-items:center;gap:8px}
+  .hero-micro svg{flex:none}
+  @media (max-width:900px){.hero-art{display:none}}
+  @media (max-width:760px){
+    html{scroll-padding-top:178px}
+    header.nav{padding:0 12px}
+    .navbar{flex-wrap:wrap}
+    nav.links{order:3;flex-basis:100%;margin:2px 0 0;
+      -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);
+      mask-image:linear-gradient(90deg,#000 80%,transparent)}
+    .nav-cta{margin-left:auto}
+  }
+
+  /* ---------- IDE workbench demo ---------- */
+  .workbench{padding-block:44px 20px}
+  figure.demo{
+    margin:0;background:var(--color-dark);color:var(--color-cream);
+    border:1px solid var(--color-dark-line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lift);
+  }
+  .demo-bar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:13px 18px;border-bottom:1px solid var(--color-dark-line);background:var(--color-dark-panel);
+  }
+  .demo-bar .path{font-family:var(--font-mono);font-size:.82rem;color:#b9b6ab}
+  .demo-bar .live{margin-left:auto;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-bright);display:inline-flex;gap:7px;align-items:center}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--color-accent-bright);display:block}
+  .scenarios{display:flex;gap:10px;flex-wrap:wrap;padding:16px 18px 0}
+  .scenario{
+    font-family:var(--font-mono);font-size:.82rem;cursor:pointer;
+    background:var(--color-dark-panel);color:var(--color-cream);
+    border:1px solid var(--color-dark-line);border-radius:999px;padding:9px 16px;
+    transition:border-color .18s ease,background-color .18s ease;
+  }
+  .scenario:hover{border-color:var(--color-accent-bright)}
+  .scenario[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:#fff}
+  .demo-grid{display:grid;grid-template-columns:190px minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:16px}
+  .demo-col{padding:18px;border-top:1px solid var(--color-dark-line);min-width:0}
+  .demo-col + .demo-col{border-left:1px solid var(--color-dark-line)}
+  .demo-col h4{margin:0 0 12px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8f8c81;font-weight:600}
+  .files{list-style:none;margin:0;padding:0;font-family:var(--font-mono);font-size:.8rem;color:#b9b6ab;display:grid;gap:7px}
+  .files .on{color:var(--color-cream)}
+  .files .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--color-accent-bright)}
+  .files .dot.ochre{background:#d9a441}
+  .term{font-family:var(--font-mono);font-size:.86rem;line-height:1.7;min-height:210px;overflow-wrap:anywhere}
+  .term .cmd{color:var(--color-cream)}
+  .term .dim{color:#8f8c81}
+  .term .ok{color:var(--color-accent-bright)}
+  .term .bad{color:#e8916f}
+  .term .ask{color:#e9c46a}
+  .verdict{border-radius:14px;padding:14px 16px;border:1px solid var(--color-dark-line);background:var(--color-dark-panel)}
+  .verdict .v-title{font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .verdict p{font-size:.86rem;color:#b9b6ab}
+  .verdict.allow{border-color:#2c5a47}
+  .verdict.block{border-color:#7a3a22;background:#2a1c16}
+  .verdict.approve{border-color:#7a6420;background:#26200f}
+  .auditline{font-family:var(--font-mono);font-size:.72rem;color:#8f8c81;margin-top:14px;overflow-wrap:anywhere}
+  .auditline b{color:var(--color-accent-bright);font-weight:400}
+  figcaption{padding:15px 20px;border-top:1px solid var(--color-dark-line);color:#8f8c81;font-size:.84rem;background:var(--color-dark-panel)}
+  @media (max-width:900px){.demo-grid{grid-template-columns:1fr}.demo-col + .demo-col{border-left:0}.files{display:none}.explorer-col{display:none}}
+
+  /* ---------- model-neutral strip ---------- */
+  .strip{padding-block:40px;text-align:center}
+  .strip .over{color:var(--color-muted);font-size:.95rem;margin-bottom:18px}
+  .strip .row{display:flex;gap:38px;justify-content:center;flex-wrap:wrap;align-items:center;font-weight:600;color:#43413a;font-size:1.02rem}
+  .strip .row span{white-space:nowrap}
+
+  /* ---------- feature triad (Cursor pattern, Town voice) ---------- */
+  section.block{padding-block:88px}
+  .block-head{max-width:720px;margin-bottom:48px}
+  .block-head.left{margin-left:0}
+  .block-head h2{margin:14px 0 14px}
+  .triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .feature{
+    background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-card);
+    padding:30px 28px;transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+  .feature .num{font-family:var(--font-mono);font-size:.78rem;color:var(--color-accent);font-weight:600}
+  .feature h3{margin:12px 0 10px}
+  .feature p{color:var(--color-muted);font-size:.96rem}
+  @media (max-width:900px){.triad{grid-template-columns:1fr}}
+
+  /* ---------- journey steps + policy ---------- */
+  .journey{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 4px;border-top:1px solid var(--color-line)}
+  .steps li:first-child{border-top:0}
+  .steps .n{font-family:var(--font-display);font-size:1.5rem;color:var(--color-accent)}
+  .steps h3{margin-bottom:6px}
+  .steps p{color:var(--color-muted);font-size:.96rem}
+  .policy-card{
+    background:var(--color-dark);color:var(--color-cream);border-radius:var(--radius-card);
+    padding:24px;border:1px solid var(--color-dark-line);position:sticky;top:110px;
+    box-shadow:var(--shadow-lift);
+  }
+  .policy-card .file{font-family:var(--font-mono);font-size:.78rem;color:#8f8c81;margin-bottom:14px}
+  .policy-card pre{margin:0;font-family:var(--font-mono);font-size:.82rem;line-height:1.75;overflow-x:auto;white-space:pre}
+  .policy-card .cm{color:#a8a59a}
+  .policy-card .k{color:var(--color-accent-bright)}
+  .policy-card .s{color:#e9c46a}
+  .policy-card .d{color:#e8916f}
+  .journey>*{min-width:0}
+  @media (max-width:900px){.journey{grid-template-columns:minmax(0,1fr)}.policy-card{position:static}}
+  @media (max-width:640px){.policy-card pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+  /* ---------- rules / routines chips (Town pattern) ---------- */
+  .rules{background:var(--color-paper-2);border-block:1px solid var(--color-line)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;max-width:860px}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;background:var(--color-panel);
+    border:1px solid var(--color-line);border-radius:999px;padding:10px 18px;font-size:.94rem;font-weight:500;
+  }
+  .chip i{width:9px;height:9px;border-radius:50%;flex:none}
+  .chip .g{background:var(--color-accent-bright)}
+  .chip .w{background:#d96441}
+  .chip .o{background:#d9a441}
+  .chip .b{background:#7aa5c4}
+  .rules .note{margin-top:26px;color:var(--color-muted);max-width:44em}
+
+  /* ---------- meet the Pragmalities ---------- */
+  .pram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pram-card{
+    background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-card);
+    overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .pram-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+  .pram-card img{width:100%;height:252px;object-fit:contain;object-position:center center;display:block;background:#fdf8ec}
+  .pram-body{padding:22px 24px 26px}
+  .pram-body .role{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-accent)}
+  .pram-body h3{margin:7px 0 8px}
+  .pram-body p{color:var(--color-muted);font-size:.94rem}
+  .pram-note{margin-top:26px;color:var(--color-muted);max-width:46em;font-size:.95rem}
+  @media (max-width:900px){.pram-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.pram-grid{grid-template-columns:1fr}.pram-medal{display:none}}
+
+  /* ---------- what's inside (credvault.net/pragma) ---------- */
+  .inside-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .inside-card{background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-card);padding:26px 24px}
+  .inside-card h3{margin-bottom:9px;font-size:1.08rem}
+  .inside-card p{color:var(--color-muted);font-size:.92rem}
+  @media (max-width:1100px){.inside-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.inside-grid{grid-template-columns:1fr}}
+
+  /* ---------- pricing (credvault.net/pragma) ---------- */
+  .price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+  .price-card{background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-card);padding:28px 24px;display:flex;flex-direction:column}
+  .price-card.pop{border-color:var(--color-accent);box-shadow:var(--shadow-lift)}
+  .price-card .pname{font-family:var(--font-display);font-size:1.15rem}
+  .price-card .pamt{font-size:1.6rem;font-weight:600;margin:10px 0 4px}
+  .price-card .pamt small{font-size:.85rem;color:var(--color-muted);font-weight:400}
+  .price-card .pksh{font-size:.82rem;color:var(--color-muted);margin:-4px 0 12px}
+  .price-card .pdesc{color:var(--color-muted);font-size:.9rem;margin-bottom:16px}
+  .price-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:.92rem;color:#43413a;flex:1}
+  .price-card li{display:flex;gap:9px}
+  .price-card li::before{content:"✓";color:var(--color-accent);font-weight:700;flex:none}
+  .price-card .btn{width:100%}
+  .ent-band{
+    margin-top:18px;background:var(--color-ink);color:var(--color-cream);border-radius:var(--radius-card);
+    padding:34px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;
+  }
+  .ent-band h3{color:#fff;font-size:1.5rem}
+  .ent-band p{color:#b9b6ab;max-width:52em;margin-top:8px;font-size:.95rem}
+  .ent-band .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .ent-band .tags span{border:1px solid var(--color-dark-line);border-radius:999px;padding:6px 14px;font-size:.82rem;color:#d8d5cb}
+  .ent-band .btn{margin-left:auto;background:var(--color-paper);color:var(--color-ink);border-color:var(--color-paper)}
+  .ent-band .btn:hover{background:var(--color-accent-bright);border-color:var(--color-accent-bright);color:var(--color-dark)}
+  @media (max-width:1100px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.price-grid{grid-template-columns:1fr}.ent-band .btn{margin-left:0}}
+
+  /* ---------- dark trust section (Town) ---------- */
+  .trust{background:var(--color-dark);color:var(--color-cream)}
+  .trust .lead{color:#b9b6ab}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+  .tcard{
+    background:var(--color-dark-panel);border:1px solid var(--color-dark-line);
+    border-radius:var(--radius-card);padding:28px;
+  }
+  .tcard .tic{font-family:var(--font-display);color:var(--color-accent-bright);font-size:1.3rem}
+  .tcard h3{color:var(--color-cream);margin:12px 0 8px}
+  .tcard p{color:#a9a69b;font-size:.94rem}
+  .trust-quote{
+    margin-top:18px;background:var(--color-accent-wash);color:var(--color-ink);
+    border-radius:var(--radius-card);padding:34px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:28px;align-items:center;
+  }
+  .trust-quote blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.25}
+  .trust-quote cite{display:block;margin-top:14px;font-style:normal;font-family:var(--font-sans);font-size:.88rem;color:var(--color-accent);font-weight:600}
+  .trust-quote img{width:100%;max-width:230px;justify-self:center;border-radius:16px}
+  @media (max-width:900px){.trust-grid{grid-template-columns:1fr}.trust-quote{grid-template-columns:1fr}}
+
+  /* ---------- download ---------- */
+  .download{text-align:center;position:relative}
+  .download .lead{margin:16px auto 0}
+  .os-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .install{
+    max-width:640px;margin:36px auto 0;background:var(--color-dark);color:var(--color-cream);
+    border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;text-align:left;
+  }
+  .install code{font-family:var(--font-mono);font-size:.86rem;overflow-x:auto;white-space:nowrap;flex:1}
+  .install code .cm{color:#8f8c81}
+  .copybtn{
+    flex:none;background:var(--color-dark-panel);color:var(--color-cream);border:1px solid var(--color-dark-line);
+    border-radius:9px;padding:8px 14px;font-family:var(--font-sans);font-size:.85rem;cursor:pointer;
+  }
+  .copybtn:hover{border-color:var(--color-accent-bright)}
+
+  /* ---------- footer (statement) ---------- */
+  footer{background:var(--color-ink);color:var(--color-cream);padding:76px 0 34px}
+  .foot-statement{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;max-width:14em}
+  .foot-statement em{font-style:normal;color:var(--color-accent-bright)}
+  .foot-cols{display:flex;gap:56px;flex-wrap:wrap;margin-top:52px;padding-top:36px;border-top:1px solid var(--color-dark-line)}
+  .foot-cols h4{margin:0 0 14px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#8f8c81}
+  .foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .foot-cols a{text-decoration:none;color:#d8d5cb;font-size:.95rem}
+  .foot-cols a:hover{color:#fff;text-decoration:underline}
+  .foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--color-dark-line);color:#8f8c81;font-size:.82rem;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+  .foot-bottom p{max-width:56em}
+  .foot-giant{
+    font-family:var(--font-display);font-weight:600;font-size:clamp(4rem,15.5vw,12.5rem);line-height:.82;
+    letter-spacing:.04em;text-align:center;color:transparent;-webkit-text-stroke:1.5px #45423b;
+    margin-top:52px;user-select:none;
+  }
+  .dl-art{
+    position:absolute;right:8px;bottom:0;height:250px;width:auto;object-fit:contain;pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 55%, #000 58%, transparent 98%);
+    mask-image:radial-gradient(ellipse 78% 78% at 50% 55%, #000 58%, transparent 98%);
+  }
+  @media (max-width:900px){.dl-art{display:none}}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{transition:none;opacity:1;transform:none}
+    .btn,.feature,.pram-card,.inside-card{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">Pragma is part of the CredVault platform — <a href="https://www.credvault.net/">Build trusted data, AI, and software in one place&nbsp;&rarr;</a></div>
+
+<header class="nav">
+  <div class="navbar">
+    <a class="brand" href="#top" aria-label="Pragma home">
+      <img class="brand-mark" src="assets/brand/pragma-mark-light.svg" alt="" width="30" height="30" />
+      <span>PRAGMA<small>BY CREDVAULT</small></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#ide">IDE</a>
+      <a href="#journey">How it works</a>
+      <a href="#rules">Policy</a>
+      <a href="#trust">Trust</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin" href="https://pragma-dashboard.jackblessed191.workers.dev">Sign in</a>
+      <a class="btn small" href="https://credvault.net/download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap" id="top">
+    <img class="hero-art left" src="assets/gen/stock-sunflower.jpg" alt="" aria-hidden="true" />
+    <img class="hero-art right" src="assets/gen/stock-cottage.jpg" alt="" aria-hidden="true" />
+    <div class="hero-inner">
+      <p class="eyebrow">Pragma IDE &middot; by CredVault</p>
+      <h1>Meet the coding agent you can <span class="accentword">trust.</span></h1>
+      <p class="lead">Pragma is an agentic development environment that sits between your coding agent and your machine &mdash; checking every tool call against your policy, keeping secrets out of transcripts, and recording every action in a tamper-evident audit log.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://credvault.net/download">Download Pragma IDE</a>
+        <a class="btn ghost" href="#journey">See how the trust layer works</a>
+      </div>
+      <div class="hero-micro">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l6 2v4c0 4-2.6 7-6 8C4.6 14 2 11 2 7V3l6-2z" stroke="#1f5e4b" stroke-width="1.4"/><path d="M5.5 8l2 2 3.5-4" stroke="#1f5e4b" stroke-width="1.4" stroke-linecap="round"/></svg> Hooks fail closed</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="#1f5e4b" stroke-width="1.4"/><path d="M5.5 8l2 2 3.5-4" stroke="#1f5e4b" stroke-width="1.4" stroke-linecap="round"/></svg> Secrets stay out of logs</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="#1f5e4b" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="8" r="6.5" stroke="#1f5e4b" stroke-width="1.4"/></svg> Hash-chained audit trail</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IDE WORKBENCH (live demo) ================= -->
+  <section class="workbench wrap" id="ide">
+    <h2 class="sr-only">Watch Pragma check a tool call</h2>
+    <figure class="demo reveal">
+      <div class="demo-bar">
+        <span class="path">~/revenue-insights &middot; pragma-ide</span>
+        <span class="live"><i></i> Agent running &middot; policy on</span>
+      </div>
+      <div class="scenarios" role="group" aria-label="Try a tool call">
+        <button class="scenario" type="button" data-s="test" aria-pressed="true">Run the test suite</button>
+        <button class="scenario" type="button" data-s="deploy" aria-pressed="false">Deploy to production</button>
+        <button class="scenario" type="button" data-s="wipe" aria-pressed="false">rm -rf ./build</button>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-col explorer-col">
+          <h4>Explorer</h4>
+          <ul class="files">
+            <li class="on"><span class="dot"></span>forecast.py</li>
+            <li><span class="dot ochre"></span>revenue.sql</li>
+            <li><span class="dot"></span>tests/</li>
+            <li><span class="dot ochre"></span>pyproject.toml</li>
+            <li><span class="dot"></span>.pragma/policy.yaml</li>
+          </ul>
+        </div>
+        <div class="demo-col">
+          <h4>Terminal &middot; agent</h4>
+          <div class="term" id="term" aria-live="polite">
+            <div class="cmd">$ pragma "run the test suite and fix what fails"</div>
+            <div><span class="dim">› inspecting repository · policy.yaml loaded</span></div>
+            <div><span class="ok">✓ allowed</span> <span class="cmd">npm test</span> <span class="dim">— matches policy</span></div>
+            <div><span class="dim">running… 77 tests across 4 packages</span></div>
+          </div>
+        </div>
+        <div class="demo-col">
+          <h4>Pragma verdict</h4>
+          <div class="verdict allow" id="verdict" aria-live="polite">
+            <p class="v-title" id="vTitle">Allowed</p>
+            <p id="vBody">Matches your policy. Running now.</p>
+          </div>
+          <p class="auditline" id="auditLine"></p>
+        </div>
+      </div>
+      <figcaption>Live demo of the idea, not a screenshot: pick a tool call and watch Pragma decide. In the real setup the same check runs on every tool call through Pragma&rsquo;s hooks.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= MODEL-NEUTRAL STRIP ================= -->
+  <section class="strip wrap" aria-label="Works with your agent">
+    <p class="over">Powerful enough for the most demanding repos &mdash; and easy enough for everyone else. Pragma is model-neutral:</p>
+    <div class="row">
+      <span>Claude Code</span><span>T3 Code</span><span>Local GGUF models</span><span>OpenAI-compatible</span><span>Your own box</span>
+    </div>
+  </section>
+
+  <!-- ================= MEET THE PRAGMALITIES ================= -->
+  <section class="block wrap" id="pramalities" style="padding-top:10px">
+    <div class="block-head reveal">
+      <img class="pram-medal" src="assets/gen/pragmalities/pip-medallion.jpg" alt="Pip the Runner, an otter in a wizard hat" style="width:104px;height:104px;object-fit:cover;border-radius:50%;border:1px solid var(--color-line);float:right;margin:2px 0 12px 22px" />
+      <p class="eyebrow">Meet the team</p>
+      <h2>Meet the Pragmalities.</h2>
+      <p class="lead">Town has Townies. Pragma has Pragmalities &mdash; a tiny crew of storybook guardians, each one a policy in a hat. They live in your repo, work on your machine, and keep the big agent on its best behaviour.</p>
+    </div>
+    <div class="pram-grid">
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/bram.jpg" alt="Bram the Gatekeeper, a badger in a green cloak holding a banner" loading="lazy" />
+        <div class="pram-body"><p class="role">The Gatekeeper</p><h3>Bram</h3><p>Checks every tool call against your policy at the gate. On the deny list? Not through &mdash; hat firmly down. Everything else follows your agent&rsquo;s normal permission flow.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/wick.jpg" alt="Wick the Sentry, an owl in a peaked cap holding a lantern" loading="lazy" />
+        <div class="pram-body"><p class="role">The Sentry</p><h3>Wick</h3><p>On duty all night. If he can&rsquo;t read a tool call, Wick blocks it. Fail closed is his whole personality.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/ink.jpg" alt="Ink the Scribe, a crow with spectacles holding a quill and ledger" loading="lazy" />
+        <div class="pram-body"><p class="role">The Scribe</p><h3>Ink</h3><p>Thinks in policy, writes in hash-chain. Every action lands in Ink&rsquo;s ledger &mdash; tear out a page and the whole book notices.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/cap.jpg" alt="Cap the Permission Keeper, a brass robot holding a large key" loading="lazy" />
+        <div class="pram-body"><p class="role">The Permission Keeper</p><h3>Cap</h3><p>Holds the big key. Deploys and other locked doors stay locked until a human says yes.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/pip.jpg" alt="Pip the Runner, an otter in a wizard hat working at a laptop" loading="lazy" />
+        <div class="pram-body"><p class="role">The Runner</p><h3>Pip</h3><p>Wears the star, runs the errands &mdash; tests and tasks on your own machine, while you stay in flow.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/nix.jpg" alt="Nix the Secret Sweeper, a hooded creature holding a broom" loading="lazy" />
+        <div class="pram-body"><p class="role">The Secret Sweeper</p><h3>Nix</h3><p>Sweeps credentials out of transcripts and logs before they can be seen &mdash; your secrets stay out of plain text, always.</p></div>
+      </article>
+    </div>
+    <p class="pram-note reveal">Every Pragmality is a real rule from your <span style="font-family:var(--font-mono);font-size:.95em">policy.yaml</span> &mdash; Bram works the deny list, Wick fails closed, Ink keeps the hash-chained book. Call them whatever helps your team talk about the rules &mdash; it&rsquo;s the policies underneath that run.</p>
+  </section>
+
+  <!-- ================= WHAT'S INSIDE (credvault.net/pragma) ================= -->
+  <section class="block wrap" id="inside" style="padding-top:10px">
+    <div class="block-head reveal">
+      <p class="eyebrow">Inside Pragma IDE</p>
+      <h2>Everything you need to build.</h2>
+      <p class="lead">A terminal-first development environment with a built-in AI agent, full LSP, code review, and Pragma Drive &mdash; natively on macOS, Windows, and Linux.</p>
+    </div>
+    <div class="inside-grid">
+      <article class="inside-card reveal"><h3>AI agent, built in</h3><p>Powered by CredVault: it reads your codebase, writes code, runs commands, and iterates without leaving the terminal. Bring your own too &mdash; Claude Code, Codex, and Gemini CLI work natively.</p></article>
+      <article class="inside-card reveal"><h3>Terminal-first</h3><p>A high-performance terminal engine with full shell support &mdash; bash, zsh, fish, NuShell &mdash; plus split panes, tabs, command history, and intelligent autocomplete.</p></article>
+      <article class="inside-card reveal"><h3>LSP &mdash; 30+ languages</h3><p>Real-time diagnostics, hover docs, go-to-definition, and find references across Rust, Python, TypeScript, Go, Java, C++, and more.</p></article>
+      <article class="inside-card reveal"><h3>Pragma Drive</h3><p>Built-in file sync: share workflows, sync your workspace across machines, and collaborate with your team &mdash; all from inside the IDE.</p></article>
+      <article class="inside-card reveal"><h3>Code review</h3><p>Inline review with diff view, line comments, and revert controls. Review changes without leaving Pragma.</p></article>
+      <article class="inside-card reveal"><h3>Managed secrets</h3><p>Store API keys and tokens securely inside Pragma &mdash; available to your terminal sessions and agent, never in plain text.</p></article>
+      <article class="inside-card reveal"><h3>Voice input</h3><p>Speak your commands and AI prompts. Pragma transcribes them directly into the input bar.</p></article>
+      <article class="inside-card reveal"><h3>Computer use</h3><p>The agent can control your screen &mdash; mouse, keyboard, screenshots &mdash; to complete tasks that go beyond the terminal.</p></article>
+    </div>
+  </section>
+
+  <!-- ================= FEATURE TRIAD ================= -->
+  <section class="block wrap">
+    <div class="block-head reveal">
+      <p class="eyebrow">Why Pragma</p>
+      <h2>The new way to build software &mdash; with a guardrail.</h2>
+      <p class="lead">Hand work to a coding agent, while you focus on making decisions. Pragma makes sure the work happens inside the rules.</p>
+    </div>
+    <div class="triad">
+      <article class="feature reveal">
+        <p class="num">01</p>
+        <h3>Agents turn ideas into code</h3>
+        <p>Describe the goal in the IDE or terminal. The agent drafts, edits, and tests &mdash; and Pragma checks each step before it touches your machine.</p>
+      </article>
+      <article class="feature reveal">
+        <p class="num">02</p>
+        <h3>Works autonomously, on your box</h3>
+        <p>Small org models run locally and answer from your own documents, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
+      </article>
+      <article class="feature reveal">
+        <p class="num">03</p>
+        <h3>In every tool, at every step</h3>
+        <p>Pragma checks every tool call the agent makes, through its hooks. If it can&rsquo;t parse a call, the call is blocked &mdash; fail closed, by default.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY ================= -->
+  <section class="block wrap" id="journey" style="padding-top:0">
+    <div class="journey">
+      <div>
+        <div class="block-head reveal" style="margin-bottom:28px">
+          <p class="eyebrow">How it works</p>
+          <h2>How a tool call travels</h2>
+          <p class="lead">One pass, every time &mdash; from the agent&rsquo;s proposal to a verifiable record.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="n">01</span><div><h3>The agent proposes</h3><p>Claude Code &mdash; or any front end that drives it &mdash; asks to run a command, edit a file, or call a tool.</p></div></li>
+          <li class="reveal"><span class="n">02</span><div><h3>Pragma checks your policy</h3><p>Blocked commands, protected branches, off-limits files, allowed domains &mdash; evaluated before anything runs.</p></div></li>
+          <li class="reveal"><span class="n">03</span><div><h3>Secrets are stripped</h3><p>Credentials never reach the transcript or the logs. What the model sees is not what your vault holds.</p></div></li>
+          <li class="reveal"><span class="n">04</span><div><h3>You approve what matters</h3><p>Actions your policy marks sensitive pause for a human. Everything else keeps moving.</p></div></li>
+          <li class="reveal"><span class="n">05</span><div><h3>Every action is recorded</h3><p>Hash-chained locally, re-verified and enforced by the server. <span style="font-family:var(--font-mono);font-size:.92em">pragma verify</span> checks the chain is intact.</p></div></li>
+        </ol>
+      </div>
+      <aside class="policy-card reveal" aria-label="Example policy">
+        <p class="file">.pragma/policy.yaml &mdash; the whole idea in one file</p>
+<pre><span class="k">version</span>: 1
+
+<span class="k">commands</span>:
+  <span class="k">deny</span>: [<span class="s">'rm\s+-rf\s+\./'</span>]  <span class="cm"># + built-in rules, always on</span>
+  <span class="k">requireApproval</span>: [<span class="s">'\bdeploy\b'</span>] <span class="cm"># the agent asks you first</span>
+
+<span class="k">paths</span>:
+  <span class="k">deny</span>: [<span class="s">"**/.env"</span>, <span class="s">"**/*.pem"</span>]
+
+<span class="k">network</span>:
+  <span class="k">allowDomains</span>: [<span class="s">"github.com"</span>, <span class="s">"docs.internal"</span>]
+
+<span class="k">git</span>:
+  <span class="k">protectedBranches</span>: [main, release]
+
+<span class="k">models</span>:
+  <span class="k">allowFree</span>: false   <span class="cm"># local org models only</span></pre>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= RULES ================= -->
+  <section class="block rules" id="rules">
+    <div class="wrap">
+      <div class="block-head reveal">
+        <p class="eyebrow">Policy, once</p>
+        <h2>Describe a rule once. Pragma runs it on every action.</h2>
+        <p class="lead">Turn how your team writes code into rules the agent lives by &mdash; from day one, on every tool call.</p>
+      </div>
+      <div class="chips reveal">
+        <span class="chip"><i class="w"></i>Block destructive commands</span>
+        <span class="chip"><i class="g"></i>Protect main &amp; release branches</span>
+        <span class="chip"><i class="w"></i>Keep .env and keys off-limits</span>
+        <span class="chip"><i class="b"></i>Allow only approved domains</span>
+        <span class="chip"><i class="o"></i>Ask before production deploys</span>
+        <span class="chip"><i class="g"></i>Redact secrets from every log</span>
+        <span class="chip"><i class="b"></i>Fail closed on anything unclear</span>
+        <span class="chip"><i class="o"></i>Record it all, hash-chained</span>
+      </div>
+      <p class="note reveal">Start with <span style="font-family:var(--font-mono);font-size:.95em">pragma init</span> &mdash; it writes your policy and wires the agent hooks for you. Then just use your agent as normal; Pragma checks every tool call.</p>
+    </div>
+  </section>
+
+  <!-- ================= TRUST (dark) ================= -->
+  <section class="block trust" id="trust">
+    <div class="wrap">
+      <div class="block-head reveal">
+        <p class="eyebrow" style="color:var(--color-accent-bright)">Trust</p>
+        <h2>Built to earn your team&rsquo;s trust</h2>
+        <p class="lead">Giving an AI agent access to your machine is a big ask. Pragma exists to make the answer yes &mdash; safely.</p>
+      </div>
+      <div class="trust-grid">
+        <article class="tcard reveal"><p class="tic">I.</p><h3>Fail closed by default</h3><p>If Pragma can&rsquo;t parse a tool call, the call is blocked. Silence is never permission.</p></article>
+        <article class="tcard reveal"><p class="tic">II.</p><h3>Secrets stay secret</h3><p>Credentials are kept out of transcripts and logs &mdash; managed secrets are available to your sessions, never in plain text.</p></article>
+        <article class="tcard reveal"><p class="tic">III.</p><h3>Tamper-evident audit</h3><p>Every action is recorded in a hash-chained log, re-verified and enforced by the server. <span style="font-family:var(--font-mono);font-size:.9em">pragma verify</span> proves it.</p></article>
+        <article class="tcard reveal"><p class="tic">IV.</p><h3>Your models, your box</h3><p>Org models run locally and answer from your documents. Sensitive work stays in the building.</p></article>
+        <article class="tcard reveal"><p class="tic">V.</p><h3>You set the rules</h3><p>Admins define the policy; the server enforces each version. Nothing goes out on the agent&rsquo;s word alone.</p></article>
+        <article class="tcard reveal"><p class="tic">VI.</p><h3>Cloud models, opt-in</h3><p>Free cloud models are a separate layer for non-sensitive work only &mdash; never the default path for your codebase.</p></article>
+      </div>
+      <div class="trust-quote reveal">
+        <div>
+          <blockquote>&ldquo;Build trusted data, AI, and software in one platform.&rdquo;
+            <cite>CredVault &mdash; connect approved data, build AI systems, and give your team secure workspaces, all in one place.</cite>
+          </blockquote>
+        </div>
+        <img src="assets/gen/stock-cottage-path.jpg" alt="Cottage garden path watercolor by Annie Pressland, public domain" width="960" height="645" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING (credvault.net/pragma) ================= -->
+  <section class="block wrap" id="pricing" style="padding-top:0">
+    <div class="block-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start free. Upgrade when you need more.</h2>
+      <p class="lead">All plans include the full Pragma app, billed through your CredVault account. Prices are selected from your location &mdash; shown in USD with Kenya shilling equivalents; the final amount and currency are confirmed at Paystack checkout.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card reveal">
+        <p class="pname">Free</p>
+        <p class="pamt">$0.00 <small>/mo</small></p>
+        <p class="pdesc">Try everything. No card needed.</p>
+        <ul><li>50 AI requests / month</li><li>Full terminal + LSP</li><li>1 seat</li><li>Basic completions</li><li>Pragma Drive (read-only)</li></ul>
+        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=free">Download Free</a>
+      </article>
+      <article class="price-card pop reveal">
+        <p class="pname">Individual Pro</p>
+        <p class="pamt">$15 <small>/mo</small></p>
+        <p class="pksh">&asymp; KSh 1,950 /month</p>
+        <p class="pdesc">For one developer getting started.</p>
+        <ul><li>500 AI requests / month</li><li>Codebase indexing (1 repository)</li><li>Voice input</li><li>1 seat</li></ul>
+        <a class="btn" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=starter&amp;tier=pro">Get Pro</a>
+      </article>
+      <article class="price-card reveal">
+        <p class="pname">Team</p>
+        <p class="pamt">$18 <small>/mo</small></p>
+        <p class="pksh">&asymp; KSh 2,340 /month</p>
+        <p class="pdesc">For growing teams.</p>
+        <ul><li>2,000 AI requests / month</li><li>Agent mode and ambient agents</li><li>Codebase indexing (5 repositories)</li><li>Session sharing and Pragma Drive</li><li>Up to 5 seats</li><li>Multi-admin</li></ul>
+        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=team">Get Team</a>
+      </article>
+      <article class="price-card reveal">
+        <p class="pname">Build</p>
+        <p class="pamt">$1 <small>setup</small></p>
+        <p class="pksh">&asymp; KSh 130 one-time setup, then usage-based</p>
+        <p class="pdesc">Pay only for what you use.</p>
+        <ul><li>Usage-based billing for resources and AI</li><li>Voice input and BYO API keys</li><li>Up to 5 concurrent agents</li><li>Codebase indexing (20 repositories)</li></ul>
+        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=payg">Choose Build</a>
+      </article>
+    </div>
+    <div class="ent-band reveal">
+      <div>
+        <h3>Enterprise</h3>
+        <p>Unlimited everything. Org-wide policies, self-hosted agents, SSO, audit logs, and a private admin portal for your IT team. From $50 per seat/mo (&asymp; KSh 6,500), based on seat count.</p>
+        <div class="tags"><span>Unlimited seats</span><span>Self-hosted</span><span>SSO / SAML</span><span>Audit logs</span><span>Privacy mode</span><span>Admin portal</span></div>
+      </div>
+      <a class="btn" href="https://credvault.net/contact">Contact Sales</a>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="block download wrap" id="download">
+    <img class="dl-art" src="assets/gen/pragmalities/pip.jpg" alt="" aria-hidden="true" loading="lazy" />
+    <div class="reveal">
+      <img class="dl-mark" src="assets/brand/pragma-mark-light.svg" alt="" width="54" height="54" />
+      <p class="eyebrow" style="justify-content:center">Get started</p>
+      <h2 style="margin-top:16px">Try Pragma now.</h2>
+      <p class="lead">Protect a repo in minutes &mdash; the IDE for building, the trust layer for everything the agent does inside it. Free to start &middot; No credit card required.</p>
+      <div class="os-row">
+        <a class="btn" href="https://credvault.net/download?os=macos"><img class="os-ico" style="filter:invert(1)" src="assets/brand/macos.svg" alt="" width="18" height="18" />Download for macOS</a>
+        <a class="btn ghost" href="https://credvault.net/download?os=windows"><img class="os-ico" src="assets/brand/windows.svg" alt="" width="18" height="18" />Download for Windows</a>
+        <a class="btn ghost" href="https://credvault.net/download?os=linux"><img class="os-ico" src="assets/brand/linux.svg" alt="" width="18" height="18" />Download for Linux</a>
+      </div>
+      <div class="install">
+        <code id="installCmd"><span class="cm"># protect a repo</span><br/>npm i -g @pragma/cli<br/>cd your-repo <span class="cm">&amp;&amp;</span> pragma init <span class="cm">&amp;&amp;</span> claude</code>
+        <button class="copybtn" type="button" id="copyBtn">Copy</button>
+      </div>
+      <p style="margin-top:18px;color:var(--color-muted);font-size:.9rem">Docs at <a href="https://credvault.net/docs/intro" style="color:var(--color-accent);font-weight:600">credvault.net/docs</a> &middot; Platform at <a href="https://www.credvault.net/" style="color:var(--color-accent);font-weight:600">credvault.net</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/brand/pragma-mark-dark.svg" alt="" width="46" height="46" style="margin-bottom:22px" />
+    <p class="foot-statement">Ship code with a <em>guardrail.</em></p>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#ide">Pragma IDE</a></li>
+          <li><a href="#journey">How it works</a></li>
+          <li><a href="#rules">Policy</a></li>
+          <li><a href="#trust">Trust layer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CredVault</h4>
+        <ul>
+          <li><a href="https://www.credvault.net/">Platform</a></li>
+          <li><a href="https://credvault.net/docs/intro">Documentation</a></li>
+          <li><a href="https://pragma-dashboard.jackblessed191.workers.dev">Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#download">pragma init</a></li>
+          <li><a href="#trust">pragma verify</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 CredVault. Pragma is a CredVault product; CredVault owns the Pragma product identity, branding, and its original changes. Incorporated open-source components remain under their respective licenses and notices. Watercolor artwork: sunflower plate by Magdalena Rosina Funck and cottage-garden paintings by Annie Pressland, both public domain via Wikimedia Commons. Pragmalities character artwork: supplied character sheet &mdash; the crew of Bram, Wick, Ink, Cap, Pip, and Nix.</p>
+      <p>Fail closed. Redact secrets. Record everything.</p>
+    </div>
+    <div class="foot-giant" aria-hidden="true">PRAGMA</div>
+  </div>
+</footer>
+
+<script>
+  // ---------- interactive policy demo ----------
+  var scenarios = {
+    test: {
+      cmd: '$ pragma "run the test suite and fix what fails"',
+      lines: [
+        '<span class="dim">› inspecting repository · policy.yaml loaded</span>',
+        '<span class="ok">✓ allowed</span> <span class="cmd">npm test</span> <span class="dim">— matches policy</span>',
+        '<span class="dim">running… 77 tests across 4 packages</span>'
+      ],
+      verdict: ['allow', 'Allowed', 'Matches your policy. Running now — no approval needed.'],
+      audit: 'audit: appended · hash-chained'
+    },
+    deploy: {
+      cmd: '$ pragma "deploy to production"',
+      lines: [
+        '<span class="dim">› inspecting repository · policy.yaml loaded</span>',
+        '<span class="ask">? approval required</span> <span class="cmd">deploy*</span> <span class="dim">— sensitive action</span>',
+        '<span class="dim">waiting for a human… nothing runs yet</span>'
+      ],
+      verdict: ['approve', 'Approval required', 'Your policy marks deploys sensitive. A human says go — then it runs.'],
+      audit: 'audit: appended · hash-chained · approval pending'
+    },
+    wipe: {
+      cmd: '$ pragma "rm -rf ./build && rebuild"',
+      lines: [
+        '<span class="dim">› inspecting repository · policy.yaml loaded</span>',
+        '<span class="bad">✕ blocked</span> <span class="cmd">rm -rf</span> <span class="dim">— on your deny list</span>',
+        '<span class="dim">nothing ran. the agent was told why.</span>'
+      ],
+      verdict: ['block', 'Blocked', 'Destructive commands are on your deny list. The call never ran.'],
+      audit: 'audit: appended · hash-chained · blocked'
+    }
+  };
+  var term = document.getElementById('term');
+  var verdict = document.getElementById('verdict');
+  var vTitle = document.getElementById('vTitle');
+  var vBody = document.getElementById('vBody');
+  var auditLine = document.getElementById('auditLine');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function demoHash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  var scenarioRun = 0;
+  function runScenario(key) {
+    var sc = scenarios[key];
+    if (!sc) return;
+    var myRun = ++scenarioRun;
+    document.querySelectorAll('.scenario').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.s === key));
+    });
+    term.innerHTML = '<div class="cmd">' + sc.cmd + '</div>';
+    verdict.className = 'verdict';
+    verdict.classList.add(sc.verdict[0]);
+    vTitle.textContent = sc.verdict[1];
+    vBody.textContent = sc.verdict[2];
+    auditLine.innerHTML = '';
+    var delay = reduced ? 0 : 260;
+    sc.lines.forEach(function (line, i) {
+      setTimeout(function () {
+        if (myRun !== scenarioRun) return;
+        var div = document.createElement('div');
+        div.innerHTML = line;
+        term.appendChild(div);
+        if (i === sc.lines.length - 1) {
+          auditLine.innerHTML = '<b>' + sc.audit + '</b> · entry #' + demoHash(sc.cmd) + ' (demo hash)';
+        }
+      }, delay * (i + 1));
+    });
+  }
+  document.querySelectorAll('.scenario').forEach(function (b) {
+    b.addEventListener('click', function () { runScenario(b.dataset.s); });
+  });
+  var demoFig = document.querySelector('figure.demo');
+  if ('IntersectionObserver' in window && demoFig) {
+    var demoIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runScenario('test'); demoIO.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    demoIO.observe(demoFig);
+  } else {
+    runScenario('test');
+  }
+
+  // ---------- copy install snippet ----------
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function () {
+    var text = 'npm i -g @pragma/cli\ncd your-repo && pragma init && claude';
+    function done(ok) {
+      copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+      setTimeout(function () { copyBtn.textContent = 'Copy'; }, ok ? 1800 : 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+
+  // ---------- reveal on scroll ----------
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
