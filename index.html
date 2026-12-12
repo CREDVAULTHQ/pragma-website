@@ -270,7 +270,10 @@
   /* ---------- what's inside (credvault.net/pragma) ---------- */
   .inside-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   .inside-card{background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-card);padding:26px 24px}
+  .inside-grid{counter-reset:feat}
+  .inside-card{counter-increment:feat}
   .inside-card h3{margin-bottom:9px;font-size:1.08rem}
+  .inside-card h3::before{content:"# " counter(feat) "  ";font-family:var(--font-mono);font-size:.72em;font-weight:600;color:var(--color-accent);letter-spacing:.06em}
   .inside-card p{color:var(--color-muted);font-size:.92rem}
   @media (max-width:1100px){.inside-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.inside-grid{grid-template-columns:1fr}}
@@ -301,9 +304,18 @@
   @media (max-width:1100px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.price-grid{grid-template-columns:1fr}.ent-band .btn{margin-left:0}}
 
+  /* ---------- FAQ (Hermes-style, native details) ---------- */
+  .faq-list{display:grid;gap:12px;max-width:840px}
+  .faq-list details{background:var(--color-panel);border:1px solid var(--color-line);border-radius:16px;padding:4px 24px}
+  .faq-list summary{cursor:pointer;font-weight:600;font-size:1.02rem;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";font-family:var(--font-display);font-size:1.3rem;color:var(--color-accent);flex:none}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{color:var(--color-muted);font-size:.95rem;padding:0 0 20px;max-width:62em}
+
   /* ---------- dark trust section (Town) ---------- */
   .trust{position:relative;background:var(--color-dark);color:var(--color-cream);overflow:hidden}
-  .trust::before{content:"";position:absolute;inset:0;background:url("assets/gen/retro/start2-coder.jpg") center 22%/cover no-repeat;opacity:.52}
+  .trust::before{content:"";position:absolute;inset:0;background:url("assets/gen/retro/start2-duotone.jpg") center 22%/cover no-repeat;opacity:.52}
   .trust::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,18,.66),rgba(20,20,18,.44) 45%,rgba(20,20,18,.86))}
   .trust .wrap{position:relative;z-index:1}
   .retro-band{margin:28px 0 0}
@@ -549,18 +561,18 @@
     <div class="triad">
       <article class="feature reveal">
         <p class="num">01</p>
-        <h3>Agents turn ideas into code</h3>
-        <p>Describe the goal in the IDE or terminal. The agent drafts, edits, and tests &mdash; and Pragma checks each step before it touches your machine.</p>
+        <h3>Build: prompt, run, review</h3>
+        <p>Terminal-first IDE: the agent reads your codebase, writes code, and runs commands. LSP for 30+ languages and inline diff review &mdash; without leaving Pragma.</p>
       </article>
       <article class="feature reveal">
         <p class="num">02</p>
-        <h3>Works autonomously, on your box</h3>
-        <p>Small org models run locally and answer from your own documents, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
+        <h3>Ask: your models, your documents</h3>
+        <p>Small org models run locally on your own machine and answer from your own documents, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
       </article>
       <article class="feature reveal">
         <p class="num">03</p>
-        <h3>In every tool, at every step</h3>
-        <p>Pragma checks every tool call the agent makes, through its hooks. If it can&rsquo;t parse a call, the call is blocked &mdash; fail closed, by default.</p>
+        <h3>Ship safe: checked, recorded</h3>
+        <p>Every tool call is policy-checked before it runs &mdash; deny lists, protected branches, approvals, secrets redacted. Each action lands in a hash-chained audit log you can verify.</p>
       </article>
     </div>
   </section>
@@ -602,7 +614,7 @@
 <span class="k">models</span>:
   <span class="k">allowFree</span>: false   <span class="cm"># local org models only</span></pre>
         <figure class="retro-in">
-          <img src="assets/gen/retro/start4-robot.jpg" alt="A developer repairing a robot in a workshop full of monitors" loading="lazy" />
+          <img src="assets/gen/retro/start4-duotone.jpg" alt="A developer repairing a robot in a workshop full of monitors" loading="lazy" />
           <figcaption>Built by humans, with machines &mdash; kept honest by policy.</figcaption>
         </figure>
       </aside>
@@ -705,6 +717,40 @@
         <div class="tags"><span>Unlimited seats</span><span>Self-hosted</span><span>SSO / SAML</span><span>Audit logs</span><span>Privacy mode</span><span>Admin portal</span></div>
       </div>
       <a class="btn" href="https://credvault.net/contact">Contact Sales</a>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block wrap" id="faq" style="padding-top:0">
+    <div class="block-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you download</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Is Pragma free to start?</summary>
+        <p>Yes. The Free plan is $0 with 50 AI requests per month, the full terminal and LSP, and Pragma Drive (read-only) &mdash; no credit card required. Paid plans are billed through your CredVault account via Paystack, with amounts selected from your location and confirmed at checkout.</p>
+      </details>
+      <details>
+        <summary>Which platforms does it run on?</summary>
+        <p>Native builds for macOS, Windows, and Linux. Download for your OS above, or use the terminal-first workflow with split panes, tabs, and full shell support (bash, zsh, fish, NuShell).</p>
+      </details>
+      <details>
+        <summary>Can I bring my own agent?</summary>
+        <p>Yes. Pragma has a built-in AI agent powered by CredVault, and Claude Code, Codex, and Gemini CLI work natively too. The trust layer (<span style="font-family:var(--font-mono);font-size:.92em">npm i -g @pragma/cli</span>) hooks into your agent&rsquo;s tool calls &mdash; Claude Code and T3 Code front ends are supported today.</p>
+      </details>
+      <details>
+        <summary>Where do the models run?</summary>
+        <p>Small org models run locally on your own machine (GGUF models served OpenAI-compatible) and answer from your own documents, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
+      </details>
+      <details>
+        <summary>How do policy and the audit log work?</summary>
+        <p>Your <span style="font-family:var(--font-mono);font-size:.92em">policy.yaml</span> sets deny rules, approval prompts, protected branches, and allowed domains. Pragma checks every tool call before it runs, redacts secrets from transcripts and logs, and records each action in a hash-chained log &mdash; run <span style="font-family:var(--font-mono);font-size:.92em">pragma verify</span> to prove the chain is intact. Hooks fail closed if a call can&rsquo;t be parsed.</p>
+      </details>
+      <details>
+        <summary>How is this different from other AI coding agents?</summary>
+        <p>Most agents ask you to trust them. Pragma is built so you don&rsquo;t have to: the IDE, terminal, LSP, code review, Managed Secrets, and Pragma Drive come with a policy layer that checks the agent&rsquo;s every move, keeps credentials out of plain text, and leaves a tamper-evident record.</p>
+      </details>
     </div>
   </section>
 
