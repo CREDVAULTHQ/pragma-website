@@ -13,7 +13,7 @@
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 <!-- Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4
      macrostructure: Workbench · genre: editorial × modern-minimal (dev tool)
-     theme: custom tuned to Pragma/CredVault brand — paper #f6f5f1 · ink #1c1b19 · accent deep green #1f5e4b
+     theme: custom tuned to Pragma/CredVault brand, paper #f6f5f1 · ink #1c1b19 · accent deep green #1f5e4b
      studied DNA: town.com (warm paper, serif display, hand-drawn illustration, pill nav, dark trust section) + cursor.com (download-first hero, IDE tour, feature triad)
      audience: engineers/teams using coding agents · use: download Pragma IDE / understand the trust layer · tone: warm editorial, quiet confidence -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,7 +117,7 @@
   .signin:hover{color:var(--color-accent)}
 
   /* ---------- hero (Town centered serif + edge illustration) ---------- */
-  .hero{position:relative;text-align:center;padding-block:84px 30px;overflow:hidden}
+  .hero{position:relative;text-align:center;padding-block:64px 18px;overflow:hidden;display:flex;flex-direction:column}
   .hero-art{position:absolute;top:118px;width:min(172px,17vw);height:min(250px,28vw);object-fit:cover;border-radius:14px;pointer-events:none;opacity:.97;z-index:0;
     -webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 56%, transparent 98%);
     mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 56%, transparent 98%)}
@@ -134,7 +134,11 @@
   }
   .hero-micro span{display:inline-flex;align-items:center;gap:8px}
   .hero-micro svg{flex:none}
-  @media (max-width:900px){.hero-art{display:none}}
+  @media (max-width:900px){
+    .hero-art.left{display:none}
+    .hero-art.right{position:relative;top:auto;right:auto;margin:28px auto 0;order:2;width:min(220px,60vw);height:auto;aspect-ratio:501/775}
+    .hero-inner{order:1}
+  }
   @media (max-width:760px){
     html{scroll-padding-top:178px}
     header.nav{padding:0 12px}
@@ -146,7 +150,7 @@
   }
 
   /* ---------- IDE workbench demo ---------- */
-  .workbench{padding-block:44px 20px}
+  .workbench{padding-block:8px 20px}
   figure.demo{
     margin:0;background:var(--color-dark);color:var(--color-cream);
     border:1px solid var(--color-dark-line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lift);
@@ -304,6 +308,16 @@
   @media (max-width:1100px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:640px){.price-grid{grid-template-columns:1fr}.ent-band .btn{margin-left:0}}
 
+  /* ---------- pricing comparison table (Hermes pattern) ---------- */
+  .price-table-wrap{overflow-x:auto;border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-panel)}
+  .price-table{border-collapse:collapse;width:100%;min-width:660px;font-size:.94rem}
+  .price-table th,.price-table td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--color-line);vertical-align:top}
+  .price-table thead th{font-family:var(--font-display);font-size:1.08rem;border-bottom:2px solid var(--color-line)}
+  .price-table tbody th{font-weight:500;color:var(--color-muted);white-space:nowrap}
+  .price-table td{color:#33312c}
+  .price-table td small{color:var(--color-muted)}
+  .price-table .cta-row th,.price-table .cta-row td{border-bottom:0;padding-top:20px;padding-bottom:22px}
+
   /* ---------- FAQ (Hermes-style, native details) ---------- */
   .faq-list{display:grid;gap:12px;max-width:840px}
   .faq-list details{background:var(--color-panel);border:1px solid var(--color-line);border-radius:16px;padding:4px 24px}
@@ -314,16 +328,14 @@
   .faq-list details p{color:var(--color-muted);font-size:.95rem;padding:0 0 20px;max-width:62em}
 
   /* ---------- dark trust section (Town) ---------- */
-  .trust{position:relative;background:var(--color-dark);color:var(--color-cream);overflow:hidden}
-  .trust::before{content:"";position:absolute;inset:0;background:url("assets/gen/retro/start2-duotone.jpg") center 22%/cover no-repeat;opacity:.64}
-  .trust::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,18,.6),rgba(20,20,18,.38) 45%,rgba(20,20,18,.84))}
-  .trust .wrap{position:relative;z-index:1}
-  .retro-band{margin:28px 0 0}
-  .retro-band img{width:100%;height:min(360px,58vw);object-fit:cover;object-position:center 38%;display:block;border-radius:var(--radius-card);border:1px solid var(--color-line)}
-  .retro-band figcaption,.retro-in figcaption{color:var(--color-muted);font-size:.88rem;margin-top:12px;background:transparent;padding:0;border-top:0}
-  .retro-in{margin:20px 0 0}
-  .retro-in img{width:100%;height:300px;object-fit:cover;object-position:center 28%;display:block;border-radius:14px}
-  .retro-in figcaption{color:#8f8c81}
+  .trust{background:var(--color-dark);color:var(--color-cream)}
+  .retro-band{margin:28px auto 0;max-width:780px}
+  .retro-band img{width:100%;height:auto;display:block;border-radius:var(--radius-card);border:1px solid var(--color-line)}
+  .retro-band figcaption{color:var(--color-muted);font-size:.88rem;margin-top:12px;background:transparent;padding:0;border-top:0}
+  .journey-side{min-width:0}
+  .retro-side{margin:18px 0 0}
+  .retro-side img{width:100%;height:410px;object-fit:cover;object-position:center 24%;display:block;border-radius:var(--radius-card);border:1px solid var(--color-line)}
+  .retro-side figcaption{color:var(--color-muted);font-size:.88rem;margin-top:12px}
   .trust .lead{color:#b9b6ab}
   .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
   .tcard{
@@ -393,7 +405,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="topbar">Pragma is part of the CredVault platform — <a href="https://www.credvault.net/">Build trusted data, AI, and software in one place&nbsp;&rarr;</a></div>
 
 <header class="nav">
   <div class="navbar">
@@ -419,12 +430,12 @@
 <main id="main">
   <!-- ================= HERO ================= -->
   <section class="hero wrap" id="top">
-    <img class="hero-art left" src="assets/gen/stock-sunflower.jpg" alt="" aria-hidden="true" />
-    <img class="hero-art right" src="assets/gen/stock-cottage.jpg" alt="" aria-hidden="true" />
+    <img class="hero-art left" src="assets/gen/retro/start2-coder.jpg" alt="" aria-hidden="true" />
+    <img class="hero-art right" src="assets/gen/retro/start4-robot.jpg" alt="" aria-hidden="true" />
     <div class="hero-inner">
       <p class="eyebrow">Pragma IDE &middot; by CredVault</p>
-      <h1>Meet the coding agent you can <span class="accentword">trust.</span></h1>
-      <p class="lead">Pragma is an agentic development environment that sits between your coding agent and your machine &mdash; checking every tool call against your policy, keeping secrets out of transcripts, and recording every action in a tamper-evident audit log. That&rsquo;s the difference: the IDE with its own guardrail built in.</p>
+      <h1>Meet Pragma IDE, the coding agent you can <span class="accentword">trust.</span></h1>
+      <p class="lead">Pragma is an agentic development environment that sits between your coding agent and your machine, checking every tool call against your policy, keeping secrets out of transcripts, and recording every action in a tamper-evident audit log. That&rsquo;s the difference: the IDE with its own guardrail built in.</p>
       <div class="hero-ctas">
         <a class="btn" href="https://credvault.net/download">Download Pragma IDE</a>
         <a class="btn ghost" href="#journey">See how the trust layer works</a>
@@ -466,8 +477,8 @@
           <div class="term" id="term" aria-live="polite">
             <div class="cmd">$ pragma "run the test suite and fix what fails"</div>
             <div><span class="dim">› inspecting repository · policy.yaml loaded</span></div>
-            <div><span class="ok">✓ allowed</span> <span class="cmd">npm test</span> <span class="dim">— matches policy</span></div>
-            <div><span class="dim">running… 77 tests across 4 packages</span></div>
+            <div><span class="ok">✓ allowed</span> <span class="cmd">pytest -q</span> <span class="dim">— matches policy</span></div>
+            <div><span class="dim">running… 77 passed</span></div>
           </div>
         </div>
         <div class="demo-col">
@@ -483,71 +494,26 @@
     </figure>
   </section>
 
-  <!-- ================= MODEL-NEUTRAL STRIP ================= -->
-  <section class="strip wrap" aria-label="Works with your agent">
-    <p class="over">Powerful enough for the most demanding repos &mdash; and easy enough for everyone else. Pragma is model-neutral:</p>
-    <div class="row">
-      <span>Claude Code</span><span>T3 Code</span><span>Local GGUF models</span><span>OpenAI-compatible</span><span>Your own box</span>
-    </div>
-  </section>
-
-  <!-- ================= MEET THE PRAGMALITIES ================= -->
-  <section class="block wrap" id="pramalities" style="padding-top:10px">
-    <div class="block-head reveal">
-      <img class="pram-medal" src="assets/gen/pragmalities/pip-medallion.jpg" alt="Pip the Runner, an otter in a wizard hat" style="width:104px;height:104px;object-fit:cover;border-radius:50%;border:1px solid var(--color-line);float:right;margin:2px 0 12px 22px" />
-      <p class="eyebrow">Meet the team</p>
-      <h2>Meet the Pragmalities.</h2>
-      <p class="lead">Town has Townies. Pragma has Pragmalities &mdash; a tiny crew of storybook guardians, each one a policy in a hat. They live in your repo, work on your machine, and keep the big agent on its best behaviour.</p>
-    </div>
-    <div class="pram-grid">
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/bram.jpg" alt="Bram the Gatekeeper, a badger in a green cloak holding a banner" loading="lazy" />
-        <div class="pram-body"><p class="role">The Gatekeeper</p><h3>Bram</h3><p>Checks every tool call against your policy at the gate. On the deny list? Not through &mdash; hat firmly down. Everything else follows your agent&rsquo;s normal permission flow.</p></div>
-      </article>
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/wick.jpg" alt="Wick the Sentry, an owl in a peaked cap holding a lantern" loading="lazy" />
-        <div class="pram-body"><p class="role">The Sentry</p><h3>Wick</h3><p>On duty all night. If he can&rsquo;t read a tool call, Wick blocks it. Fail closed is his whole personality.</p></div>
-      </article>
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/ink.jpg" alt="Ink the Scribe, a crow with spectacles holding a quill and ledger" loading="lazy" />
-        <div class="pram-body"><p class="role">The Scribe</p><h3>Ink</h3><p>Thinks in policy, writes in hash-chain. Every action lands in Ink&rsquo;s ledger &mdash; tear out a page and the whole book notices.</p></div>
-      </article>
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/cap.jpg" alt="Cap the Permission Keeper, a brass robot holding a large key" loading="lazy" />
-        <div class="pram-body"><p class="role">The Permission Keeper</p><h3>Cap</h3><p>Holds the big key. Deploys and other locked doors stay locked until a human says yes.</p></div>
-      </article>
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/pip.jpg" alt="Pip the Runner, an otter in a wizard hat working at a laptop" loading="lazy" />
-        <div class="pram-body"><p class="role">The Runner</p><h3>Pip</h3><p>Wears the star, runs the errands &mdash; tests and tasks on your own machine, while you stay in flow.</p></div>
-      </article>
-      <article class="pram-card reveal">
-        <img src="assets/gen/pragmalities/nix.jpg" alt="Nix the Secret Sweeper, a hooded creature holding a broom" loading="lazy" />
-        <div class="pram-body"><p class="role">The Secret Sweeper</p><h3>Nix</h3><p>Sweeps credentials out of transcripts and logs before they can be seen &mdash; your secrets stay out of plain text, always.</p></div>
-      </article>
-    </div>
-    <p class="pram-note reveal">Every Pragmality is a real rule from your <span style="font-family:var(--font-mono);font-size:.95em">policy.yaml</span> &mdash; Bram works the deny list, Wick fails closed, Ink keeps the hash-chained book. Call them whatever helps your team talk about the rules &mdash; it&rsquo;s the policies underneath that run.</p>
-  </section>
-
   <!-- ================= WHAT'S INSIDE (credvault.net/pragma) ================= -->
   <section class="block wrap" id="inside" style="padding-top:10px">
     <div class="block-head reveal">
       <p class="eyebrow">Inside Pragma IDE</p>
       <h2>Everything you need to build.</h2>
-      <p class="lead">A terminal-first development environment with a built-in AI agent, full LSP, code review, and Pragma Drive &mdash; natively on macOS, Windows, and Linux.</p>
+      <p class="lead">A terminal-first development environment with a built-in AI agent, full LSP, code review, and Pragma Drive, natively on macOS, Windows, and Linux.</p>
     </div>
     <div class="inside-grid">
-      <article class="inside-card reveal"><h3>AI agent, built in</h3><p>Powered by CredVault: it reads your codebase, writes code, runs commands, and iterates without leaving the terminal. Bring your own too &mdash; Claude Code, Codex, and Gemini CLI work natively.</p></article>
-      <article class="inside-card reveal"><h3>Terminal-first</h3><p>A high-performance terminal engine with full shell support &mdash; bash, zsh, fish, NuShell &mdash; plus split panes, tabs, command history, and intelligent autocomplete.</p></article>
-      <article class="inside-card reveal"><h3>LSP &mdash; 30+ languages</h3><p>Real-time diagnostics, hover docs, go-to-definition, and find references across Rust, Python, TypeScript, Go, Java, C++, and more.</p></article>
-      <article class="inside-card reveal"><h3>Pragma Drive</h3><p>Built-in file sync: share workflows, sync your workspace across machines, and collaborate with your team &mdash; all from inside the IDE.</p></article>
+      <article class="inside-card reveal"><h3>AI agent, built in</h3><p>Powered by CredVault: it reads your codebase, writes code, runs commands, and iterates without leaving the terminal. Bring your own too, Claude Code, Codex, and Gemini CLI work natively.</p></article>
+      <article class="inside-card reveal"><h3>Terminal-first</h3><p>A high-performance terminal engine with full shell support, bash, zsh, fish, NuShell, plus split panes, tabs, command history, and intelligent autocomplete.</p></article>
+      <article class="inside-card reveal"><h3>LSP, 30+ languages</h3><p>Real-time diagnostics, hover docs, go-to-definition, and find references across Rust, Python, TypeScript, Go, Java, C++, and more.</p></article>
+      
       <article class="inside-card reveal"><h3>Code review</h3><p>Inline review with diff view, line comments, and revert controls. Review changes without leaving Pragma.</p></article>
-      <article class="inside-card reveal"><h3>Managed secrets</h3><p>Store API keys and tokens securely inside Pragma &mdash; available to your terminal sessions and agent, never in plain text.</p></article>
-      <article class="inside-card reveal"><h3>Voice input</h3><p>Speak your commands and AI prompts. Pragma transcribes them directly into the input bar.</p></article>
-      <article class="inside-card reveal"><h3>Computer use</h3><p>The agent can control your screen &mdash; mouse, keyboard, screenshots &mdash; to complete tasks that go beyond the terminal.</p></article>
+      
+      
+      
     </div>
     <figure class="retro-band reveal">
       <img src="assets/gen/retro/start1-exploded.jpg" alt="Retro anime exploded-view diagram of a wrist computer with labelled parts" loading="lazy" />
-      <figcaption>Under the hood: the machine is never a black box &mdash; every part of your setup stays visible, labelled, and in your hands.</figcaption>
+      <figcaption>Under the hood: the machine is never a black box, every part of your setup stays visible, labelled, and in your hands.</figcaption>
     </figure>
   </section>
 
@@ -555,24 +521,24 @@
   <section class="block wrap">
     <div class="block-head reveal">
       <p class="eyebrow">Why Pragma</p>
-      <h2>The new way to build software &mdash; with a guardrail.</h2>
+      <h2>The new way to build software, with a guardrail.</h2>
       <p class="lead">Hand work to a coding agent, while you focus on making decisions. Pragma makes sure the work happens inside the rules.</p>
     </div>
     <div class="triad">
       <article class="feature reveal">
         <p class="num">01</p>
         <h3>Build: prompt, run, review</h3>
-        <p>Terminal-first IDE: the agent reads your codebase, writes code, and runs commands. LSP for 30+ languages and inline diff review &mdash; without leaving Pragma.</p>
+        <p>Terminal-first IDE: the agent reads your codebase, writes code, and runs commands. LSP for 30+ languages and inline diff review, without leaving Pragma.</p>
       </article>
       <article class="feature reveal">
         <p class="num">02</p>
-        <h3>Ask: your models, your documents</h3>
-        <p>Small org models run locally on your own machine and answer from your own documents, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
+        <h3>Ask your codebase, locally</h3>
+        <p>Put questions to your own codebase and documents. Small org models run locally on your own machine, so sensitive work never goes to a third party. Free cloud models are a separate, opt-in layer for non-sensitive work only.</p>
       </article>
       <article class="feature reveal">
         <p class="num">03</p>
         <h3>Ship safe: checked, recorded</h3>
-        <p>Every tool call is policy-checked before it runs &mdash; deny lists, protected branches, approvals, secrets redacted. Each action lands in a hash-chained audit log you can verify.</p>
+        <p>Every tool call is policy-checked before it runs, deny lists, protected branches, approvals, secrets redacted. Each action lands in a hash-chained audit log you can verify.</p>
       </article>
     </div>
   </section>
@@ -584,18 +550,18 @@
         <div class="block-head reveal" style="margin-bottom:28px">
           <p class="eyebrow">How it works</p>
           <h2>How a tool call travels</h2>
-          <p class="lead">One pass, every time &mdash; from the agent&rsquo;s proposal to a verifiable record.</p>
+          <p class="lead">One pass, every time, from the agent&rsquo;s proposal to a verifiable record.</p>
         </div>
         <ol class="steps">
-          <li class="reveal"><span class="n">01</span><div><h3>The agent proposes</h3><p>Claude Code &mdash; or any front end that drives it &mdash; asks to run a command, edit a file, or call a tool.</p></div></li>
-          <li class="reveal"><span class="n">02</span><div><h3>Pragma checks your policy</h3><p>Blocked commands, protected branches, off-limits files, allowed domains &mdash; evaluated before anything runs.</p></div></li>
+          <li class="reveal"><span class="n">01</span><div><h3>The agent proposes</h3><p>Claude Code, or any front end that drives it, asks to run a command, edit a file, or call a tool.</p></div></li>
+          <li class="reveal"><span class="n">02</span><div><h3>Pragma checks your policy</h3><p>Blocked commands, protected branches, off-limits files, allowed domains, evaluated before anything runs.</p></div></li>
           <li class="reveal"><span class="n">03</span><div><h3>Secrets are stripped</h3><p>Credentials never reach the transcript or the logs. What the model sees is not what your vault holds.</p></div></li>
           <li class="reveal"><span class="n">04</span><div><h3>You approve what matters</h3><p>Actions your policy marks sensitive pause for a human. Everything else keeps moving.</p></div></li>
           <li class="reveal"><span class="n">05</span><div><h3>Every action is recorded</h3><p>Hash-chained locally, re-verified and enforced by the server. <span style="font-family:var(--font-mono);font-size:.92em">pragma verify</span> checks the chain is intact.</p></div></li>
         </ol>
       </div>
-      <aside class="policy-card reveal" aria-label="Example policy">
-        <p class="file">.pragma/policy.yaml &mdash; the whole idea in one file</p>
+      <div class="journey-side"><aside class="policy-card reveal" aria-label="Example policy">
+        <p class="file">.pragma/policy.yaml, the whole idea in one file</p>
 <pre><span class="k">version</span>: 1
 
 <span class="k">commands</span>:
@@ -613,11 +579,12 @@
 
 <span class="k">models</span>:
   <span class="k">allowFree</span>: false   <span class="cm"># local org models only</span></pre>
-        <figure class="retro-in">
+        </aside>
+        <figure class="retro-side">
           <img src="assets/gen/retro/start4-duotone.jpg" alt="A developer repairing a robot in a workshop full of monitors" loading="lazy" />
-          <figcaption>Built by humans, with machines &mdash; kept honest by policy.</figcaption>
+          <figcaption>Built by humans, with machines, kept honest by policy. Policy above, hands on the machine.</figcaption>
         </figure>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -627,19 +594,9 @@
       <div class="block-head reveal">
         <p class="eyebrow">Policy, once</p>
         <h2>Describe a rule once. Pragma runs it on every action.</h2>
-        <p class="lead">Turn how your team writes code into rules the agent lives by &mdash; from day one, on every tool call.</p>
+        <p class="lead">Turn how your team writes code into rules the agent lives by, from day one, on every tool call.</p>
       </div>
-      <div class="chips reveal">
-        <span class="chip"><i class="w"></i>Block destructive commands</span>
-        <span class="chip"><i class="g"></i>Protect main &amp; release branches</span>
-        <span class="chip"><i class="w"></i>Keep .env and keys off-limits</span>
-        <span class="chip"><i class="b"></i>Allow only approved domains</span>
-        <span class="chip"><i class="o"></i>Ask before production deploys</span>
-        <span class="chip"><i class="g"></i>Redact secrets from every log</span>
-        <span class="chip"><i class="b"></i>Fail closed on anything unclear</span>
-        <span class="chip"><i class="o"></i>Record it all, hash-chained</span>
-      </div>
-      <p class="note reveal">Start with <span style="font-family:var(--font-mono);font-size:.95em">pragma init</span> &mdash; it writes your policy and wires the agent hooks for you. Then just use your agent as normal; Pragma checks every tool call.</p>
+            <p class="note reveal">Start with <span style="font-family:var(--font-mono);font-size:.95em">pragma init</span>, it writes your policy and wires the agent hooks for you. Then just use your agent as normal; Pragma checks every tool call.</p>
     </div>
   </section>
 
@@ -649,68 +606,169 @@
       <div class="block-head reveal">
         <p class="eyebrow" style="color:var(--color-accent-bright)">Trust</p>
         <h2>Built to earn your team&rsquo;s trust</h2>
-        <p class="lead">Giving an AI agent access to your machine is a big ask. Pragma exists to make the answer yes &mdash; safely.</p>
+        <p class="lead">Giving an AI agent access to your machine is a big ask. Pragma exists to make the answer yes, safely.</p>
       </div>
       <div class="trust-grid">
         <article class="tcard reveal"><p class="tic">I.</p><h3>Fail closed by default</h3><p>If Pragma can&rsquo;t parse a tool call, the call is blocked. Silence is never permission.</p></article>
-        <article class="tcard reveal"><p class="tic">II.</p><h3>Secrets stay secret</h3><p>Credentials are kept out of transcripts and logs &mdash; managed secrets are available to your sessions, never in plain text.</p></article>
+        <article class="tcard reveal"><p class="tic">II.</p><h3>Secrets stay secret</h3><p>Credentials are kept out of transcripts and logs, managed secrets are available to your sessions, never in plain text.</p></article>
         <article class="tcard reveal"><p class="tic">III.</p><h3>Tamper-evident audit</h3><p>Every action is recorded in a hash-chained log, re-verified and enforced by the server. <span style="font-family:var(--font-mono);font-size:.9em">pragma verify</span> proves it.</p></article>
         <article class="tcard reveal"><p class="tic">IV.</p><h3>Your models, your box</h3><p>Org models run locally and answer from your documents. Sensitive work stays in the building.</p></article>
         <article class="tcard reveal"><p class="tic">V.</p><h3>You set the rules</h3><p>Admins define the policy; the server enforces each version. Nothing goes out on the agent&rsquo;s word alone.</p></article>
-        <article class="tcard reveal"><p class="tic">VI.</p><h3>Cloud models, opt-in</h3><p>Free cloud models are a separate layer for non-sensitive work only &mdash; never the default path for your codebase.</p></article>
+        <article class="tcard reveal"><p class="tic">VI.</p><h3>Cloud models, opt-in</h3><p>Free cloud models are a separate layer for non-sensitive work only, never the default path for your codebase.</p></article>
       </div>
-      <div class="trust-quote reveal">
-        <div>
-          <blockquote>&ldquo;Build trusted data, AI, and software in one platform.&rdquo;
-            <cite>CredVault &mdash; connect approved data, build AI systems, and give your team secure workspaces, all in one place.</cite>
-          </blockquote>
-        </div>
-        <img src="assets/gen/stock-cottage-path.jpg" alt="Cottage garden path watercolor by Annie Pressland, public domain" width="960" height="645" loading="lazy" />
-      </div>
+      
     </div>
   </section>
+
+  <!-- ================= MEET THE PRAGMALITIES ================= -->
+  <section class="block wrap" id="pramalities" style="padding-top:10px">
+    <div class="block-head reveal">
+      <p class="eyebrow">Meet the team</p>
+      <h2>Meet the Pragmalities.</h2>
+      <p class="lead">Town has Townies. Pragma has Pragmalities, a tiny crew of storybook guardians, each one a policy in a hat. They live in your repo, work on your machine, and keep the big agent on its best behaviour.</p>
+    </div>
+    <div class="pram-grid">
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/bram.jpg" alt="Bram the Gatekeeper, a badger in a green cloak holding a banner" loading="lazy" />
+        <div class="pram-body"><p class="role">The Gatekeeper</p><h3>Bram</h3><p>Checks every tool call against your policy at the gate. On the deny list? Not through, hat firmly down. Everything else follows your agent&rsquo;s normal permission flow.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/wick.jpg" alt="Wick the Sentry, an owl in a peaked cap holding a lantern" loading="lazy" />
+        <div class="pram-body"><p class="role">The Sentry</p><h3>Wick</h3><p>On duty all night. If he can&rsquo;t read a tool call, Wick blocks it. Fail closed is his whole personality.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/ink.jpg" alt="Ink the Scribe, a crow with spectacles holding a quill and ledger" loading="lazy" />
+        <div class="pram-body"><p class="role">The Scribe</p><h3>Ink</h3><p>Thinks in policy, writes in hash-chain. Every action lands in Ink&rsquo;s ledger, tear out a page and the whole book notices.</p></div>
+      </article>
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/cap.jpg" alt="Cap the Permission Keeper, a brass robot holding a large key" loading="lazy" />
+        <div class="pram-body"><p class="role">The Permission Keeper</p><h3>Cap</h3><p>Holds the big key. Deploys and other locked doors stay locked until a human says yes.</p></div>
+      </article>
+
+      <article class="pram-card reveal">
+        <img src="assets/gen/pragmalities/nix.jpg" alt="Nix the Secret Sweeper, a hooded creature holding a broom" loading="lazy" />
+        <div class="pram-body"><p class="role">The Secret Sweeper</p><h3>Nix</h3><p>Sweeps credentials out of transcripts and logs before they can be seen, your secrets stay out of plain text, always.</p></div>
+      </article>
+    </div>
+    <p class="pram-note reveal">Every Pragmality is a real rule from your <span style="font-family:var(--font-mono);font-size:.95em">policy.yaml</span>, Bram works the deny list, Wick fails closed, Ink keeps the hash-chained book, Cap holds the approvals, and Nix sweeps the secrets out. Call them whatever helps your team talk about the rules, it&rsquo;s the policies underneath that run.</p>
+  </section>
+
 
   <!-- ================= PRICING (credvault.net/pragma) ================= -->
   <section class="block wrap" id="pricing" style="padding-top:0">
     <div class="block-head reveal">
       <p class="eyebrow">Pricing</p>
       <h2>Start free. Upgrade when you need more.</h2>
-      <p class="lead">All plans include the full Pragma app, billed through your CredVault account. Prices are selected from your location &mdash; shown in USD with Kenya shilling equivalents; the final amount and currency are confirmed at Paystack checkout.</p>
+      <p class="lead">All plans include the full Pragma app, billed through your CredVault account. Prices are selected from your location, shown in USD with Kenya shilling equivalents; the final amount and currency are confirmed at Paystack checkout.</p>
     </div>
-    <div class="price-grid">
-      <article class="price-card reveal">
-        <p class="pname">Free</p>
-        <p class="pamt">$0.00 <small>/mo</small></p>
-        <p class="pdesc">Try everything. No card needed.</p>
-        <ul><li>50 AI requests / month</li><li>Full terminal + LSP</li><li>1 seat</li><li>Basic completions</li><li>Pragma Drive (read-only)</li></ul>
-        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=free">Download Free</a>
-      </article>
-      <article class="price-card pop reveal">
-        <p class="pname">Individual Pro</p>
-        <p class="pamt">$15 <small>/mo</small></p>
-        <p class="pksh">&asymp; KSh 1,950 /month</p>
-        <p class="pdesc">For one developer getting started.</p>
-        <ul><li>500 AI requests / month</li><li>Codebase indexing (1 repository)</li><li>Voice input</li><li>1 seat</li></ul>
-        <a class="btn" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=starter&amp;tier=pro">Get Pro</a>
-      </article>
-      <article class="price-card reveal">
-        <p class="pname">Team</p>
-        <p class="pamt">$18 <small>/mo</small></p>
-        <p class="pksh">&asymp; KSh 2,340 /month</p>
-        <p class="pdesc">For growing teams.</p>
-        <ul><li>2,000 AI requests / month</li><li>Agent mode and ambient agents</li><li>Codebase indexing (5 repositories)</li><li>Session sharing and Pragma Drive</li><li>Up to 5 seats</li><li>Multi-admin</li></ul>
-        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=team">Get Team</a>
-      </article>
-      <article class="price-card reveal">
-        <p class="pname">Build</p>
-        <p class="pamt">$1 <small>setup</small></p>
-        <p class="pksh">&asymp; KSh 130 one-time setup, then usage-based</p>
-        <p class="pdesc">Pay only for what you use.</p>
-        <ul><li>Usage-based billing for resources and AI</li><li>Voice input and BYO API keys</li><li>Up to 5 concurrent agents</li><li>Codebase indexing (20 repositories)</li></ul>
-        <a class="btn ghost" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=payg">Choose Build</a>
-      </article>
+        <div class="price-table-wrap reveal">
+      <table class="price-table">
+        <caption class="sr-only">Pragma IDE plan comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            <th scope="col">Free</th>
+            <th scope="col">Individual Pro</th>
+            <th scope="col">Team</th>
+            <th scope="col">Build</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td><strong>$0.00</strong> /mo</td>
+            <td><strong>$15</strong> /mo<br /><small>&asymp; KSh 1,950</small></td>
+            <td><strong>$18</strong> /mo<br /><small>&asymp; KSh 2,340</small></td>
+            <td><strong>$1</strong> setup<br /><small>&asymp; KSh 130, then usage-based</small></td>
+          </tr>
+          <tr>
+            <th scope="row">AI requests</th>
+            <td>50 /month</td>
+            <td>500 /month</td>
+            <td>2,000 /month</td>
+            <td>Usage-based</td>
+          </tr>
+          <tr>
+            <th scope="row">Seats</th>
+            <td>1</td>
+            <td>1</td>
+            <td>Up to 5</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <th scope="row">Full terminal + LSP</th>
+            <td>&#10003;</td>
+            <td>&#10003;</td>
+            <td>&#10003;</td>
+            <td>&#10003;</td>
+          </tr>
+          <tr>
+            <th scope="row">Basic completions</th>
+            <td>&#10003;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <th scope="row">Codebase indexing</th>
+            <td>&mdash;</td>
+            <td>1 repository</td>
+            <td>5 repositories</td>
+            <td>20 repositories</td>
+          </tr>
+          <tr>
+            <th scope="row">Voice input</th>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+          </tr>
+          <tr>
+            <th scope="row">Agent mode + ambient agents</th>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <th scope="row">Session sharing + Pragma Drive</th>
+            <td>Read-only Drive</td>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <th scope="row">Concurrent agents</th>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>Up to 5</td>
+          </tr>
+          <tr>
+            <th scope="row">Bring your own API keys</th>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+          </tr>
+          <tr>
+            <th scope="row">Multi-admin</th>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&#10003;</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr class="cta-row">
+            <th scope="row"><span class="sr-only">Get started</span></th>
+            <td><a class="btn ghost small" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=free">Download Free</a></td>
+            <td><a class="btn small" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=starter&amp;tier=pro">Get Pro</a></td>
+            <td><a class="btn ghost small" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=team">Get Team</a></td>
+            <td><a class="btn ghost small" href="https://credvault.net/ide-auth?scheme=pragma&amp;plan=payg">Choose Build</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div class="ent-band reveal">
+<div class="ent-band reveal">
       <div>
         <h3>Enterprise</h3>
         <p>Unlimited everything. Org-wide policies, self-hosted agents, SSO, audit logs, and a private admin portal for your IT team. From $50 per seat/mo (&asymp; KSh 6,500), based on seat count.</p>
@@ -729,7 +787,7 @@
     <div class="faq-list reveal">
       <details>
         <summary>Is Pragma free to start?</summary>
-        <p>Yes. The Free plan is $0 with 50 AI requests per month, the full terminal and LSP, and Pragma Drive (read-only) &mdash; no credit card required. Paid plans are billed through your CredVault account via Paystack, with amounts selected from your location and confirmed at checkout.</p>
+        <p>Yes. The Free plan is $0 with 50 AI requests per month, the full terminal and LSP, and Pragma Drive (read-only), no credit card required. Paid plans are billed through your CredVault account via Paystack, with amounts selected from your location and confirmed at checkout.</p>
       </details>
       <details>
         <summary>Which platforms does it run on?</summary>
@@ -737,7 +795,7 @@
       </details>
       <details>
         <summary>Can I bring my own agent?</summary>
-        <p>Yes. Pragma has a built-in AI agent powered by CredVault, and Claude Code, Codex, and Gemini CLI work natively too. The trust layer (<span style="font-family:var(--font-mono);font-size:.92em">npm i -g @pragma/cli</span>) hooks into your agent&rsquo;s tool calls &mdash; Claude Code and T3 Code front ends are supported today.</p>
+        <p>Yes. Pragma has a built-in AI agent powered by CredVault, and Claude Code, Codex, and Gemini CLI work natively too. The trust layer (<span style="font-family:var(--font-mono);font-size:.92em">npm i -g @pragma/cli</span>) hooks into your agent&rsquo;s tool calls, Claude Code and T3 Code front ends are supported today.</p>
       </details>
       <details>
         <summary>Where do the models run?</summary>
@@ -745,12 +803,9 @@
       </details>
       <details>
         <summary>How do policy and the audit log work?</summary>
-        <p>Your <span style="font-family:var(--font-mono);font-size:.92em">policy.yaml</span> sets deny rules, approval prompts, protected branches, and allowed domains. Pragma checks every tool call before it runs, redacts secrets from transcripts and logs, and records each action in a hash-chained log &mdash; run <span style="font-family:var(--font-mono);font-size:.92em">pragma verify</span> to prove the chain is intact. Hooks fail closed if a call can&rsquo;t be parsed.</p>
+        <p>Your <span style="font-family:var(--font-mono);font-size:.92em">policy.yaml</span> sets deny rules, approval prompts, protected branches, and allowed domains. Pragma checks every tool call before it runs, redacts secrets from transcripts and logs, and records each action in a hash-chained log, run <span style="font-family:var(--font-mono);font-size:.92em">pragma verify</span> to prove the chain is intact. Hooks fail closed if a call can&rsquo;t be parsed.</p>
       </details>
-      <details>
-        <summary>How is this different from other AI coding agents?</summary>
-        <p>Most agents ask you to trust them. Pragma is built so you don&rsquo;t have to: the IDE, terminal, LSP, code review, Managed Secrets, and Pragma Drive come with a policy layer that checks the agent&rsquo;s every move, keeps credentials out of plain text, and leaves a tamper-evident record.</p>
-      </details>
+
     </div>
   </section>
 
@@ -761,7 +816,7 @@
       <img class="dl-mark" src="assets/brand/pragma-mark-light.svg" alt="" width="54" height="54" />
       <p class="eyebrow" style="justify-content:center">Get started</p>
       <h2 style="margin-top:16px">Try Pragma now.</h2>
-      <p class="lead">Protect a repo in minutes &mdash; the IDE for building, the trust layer for everything the agent does inside it. Free to start &middot; No credit card required.</p>
+      <p class="lead">Protect a repo in minutes, the IDE for building, the trust layer for everything the agent does inside it. Free to start &middot; No credit card required.</p>
       <div class="os-row">
         <a class="btn" href="https://credvault.net/download?os=macos"><img class="os-ico" style="filter:invert(1)" src="assets/brand/macos.svg" alt="" width="18" height="18" />Download for macOS</a>
         <a class="btn ghost" href="https://credvault.net/download?os=windows"><img class="os-ico" src="assets/brand/windows.svg" alt="" width="18" height="18" />Download for Windows</a>
@@ -771,7 +826,7 @@
         <code id="installCmd"><span class="cm"># protect a repo</span><br/>npm i -g @pragma/cli<br/>cd your-repo <span class="cm">&amp;&amp;</span> pragma init <span class="cm">&amp;&amp;</span> claude</code>
         <button class="copybtn" type="button" id="copyBtn">Copy</button>
       </div>
-      <p style="margin-top:18px;color:var(--color-muted);font-size:.9rem">Docs at <a href="https://credvault.net/docs/intro" style="color:var(--color-accent);font-weight:600">credvault.net/docs</a> &middot; Platform at <a href="https://www.credvault.net/" style="color:var(--color-accent);font-weight:600">credvault.net</a></p>
+      <p style="margin-top:18px;color:var(--color-muted);font-size:.9rem">Docs at <a href="https://credvault.net/docs/intro" style="color:var(--color-accent);font-weight:600">credvault.net/docs</a> &middot; Platform at <a href="https://credvault.net/" style="color:var(--color-accent);font-weight:600">credvault.net</a></p>
     </div>
   </section>
 </main>
@@ -793,7 +848,7 @@
       <div>
         <h4>CredVault</h4>
         <ul>
-          <li><a href="https://www.credvault.net/">Platform</a></li>
+          <li><a href="https://credvault.net/">Platform</a></li>
           <li><a href="https://credvault.net/docs/intro">Documentation</a></li>
           <li><a href="https://pragma-dashboard.jackblessed191.workers.dev">Dashboard</a></li>
         </ul>
@@ -808,7 +863,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <p>&copy; 2026 CredVault. Pragma is a CredVault product; CredVault owns the Pragma product identity, branding, and its original changes. Incorporated open-source components remain under their respective licenses and notices. Watercolor artwork: sunflower plate by Magdalena Rosina Funck and cottage-garden paintings by Annie Pressland, both public domain via Wikimedia Commons. Pragmalities character artwork: supplied character sheet &mdash; the crew of Bram, Wick, Ink, Cap, Pip, and Nix.</p>
+      <p>&copy; 2026 CredVault. Pragma is a CredVault product; CredVault owns the Pragma product identity, branding, and its original changes. Incorporated open-source components remain under their respective licenses and notices. Watercolor artwork: sunflower plate by Magdalena Rosina Funck and cottage-garden paintings by Annie Pressland, both public domain via Wikimedia Commons. Pragmalities character artwork: supplied character sheet, the crew of Bram, Wick, Ink, Cap, Pip, and Nix.</p>
       <p>Fail closed. Redact secrets. Record everything.</p>
     </div>
     <div class="foot-giant" aria-hidden="true">PRAGMA</div>
@@ -822,10 +877,10 @@
       cmd: '$ pragma "run the test suite and fix what fails"',
       lines: [
         '<span class="dim">› inspecting repository · policy.yaml loaded</span>',
-        '<span class="ok">✓ allowed</span> <span class="cmd">npm test</span> <span class="dim">— matches policy</span>',
-        '<span class="dim">running… 77 tests across 4 packages</span>'
+        '<span class="ok">✓ allowed</span> <span class="cmd">pytest -q</span> <span class="dim">— matches policy</span>',
+        '<span class="dim">running… 77 passed</span>'
       ],
-      verdict: ['allow', 'Allowed', 'Matches your policy. Running now — no approval needed.'],
+      verdict: ['allow', 'Allowed', 'Matches your policy. Running now, no approval needed.'],
       audit: 'audit: appended · hash-chained'
     },
     deploy: {
@@ -835,7 +890,7 @@
         '<span class="ask">? approval required</span> <span class="cmd">deploy*</span> <span class="dim">— sensitive action</span>',
         '<span class="dim">waiting for a human… nothing runs yet</span>'
       ],
-      verdict: ['approve', 'Approval required', 'Your policy marks deploys sensitive. A human says go — then it runs.'],
+      verdict: ['approve', 'Approval required', 'Your policy marks deploys sensitive. A human says go, then it runs.'],
       audit: 'audit: appended · hash-chained · approval pending'
     },
     wipe: {
