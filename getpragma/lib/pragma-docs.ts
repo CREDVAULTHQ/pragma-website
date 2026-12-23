@@ -6,6 +6,7 @@ const entries = [
   ['overview','Pragma IDE','A tour of Pragma and its main work areas.','Start here','pragma-ide.md'],
   ['install','Download and install','Install Pragma on macOS, Windows, or Linux.','Start here','pragma-download-install.md'],
   ['account','Sign in and account','Sign-in, account access, and workspace identity.','Start here','pragma-auth.md'],
+  ['platform','Platform and account','Where account, billing, teams, and the other CredVault products live.','Start here','pragma-platform.md'],
   ['ai-agent','AI agent','Use the built-in agent and configure agent behavior.','Build with Pragma','pragma-ai-agent.md'],
   ['terminal','Terminal','Shells, panes, command history, and remote sessions.','Build with Pragma','pragma-terminal.md'],
   ['input','Pragma Input','The command bar and contextual command suggestions.','Build with Pragma','pragma-input.md'],
@@ -39,7 +40,7 @@ export function getDocsSearchIndex() {
 export function headingsFor(content: string) { return content.split('\n').flatMap(line => { const m=line.match(/^(#{2,3})\s+(.+)$/); if (!m) return []; const title=m[2].replace(/[`*_]/g,''); return [{title,id:title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),level:m[1].length}] }) }
 export function markdownToHtml(markdown: string) {
   const aliases: Record<string,string> = {'ide':'','download-install':'install','auth':'account','codebase-context':'project-context','rules':'agent-rules'}
-  const rewrite=(url:string)=>{if(url.startsWith('https://credvault.net/download'))return url.replace('https://credvault.net','');const m=url.match(/\/docs\/features\/pragma-([^/#?]+)/); if(!m)return url; const slug=aliases[m[1]]??m[1]; return `/docs${slug?`/${slug}`:''}${url.includes('#')?`#${url.split('#').pop()}`:''}`}
+  const rewrite=(url:string)=>{if(url.startsWith('/docs/features')&&!url.startsWith('/docs/features/pragma-'))return '/features';if(url.startsWith('https://credvault.net/download'))return url.replace('https://credvault.net','');const m=url.match(/\/docs\/features\/pragma-([^/#?]+)/); if(!m)return url; const slug=aliases[m[1]]??m[1]; return `/docs${slug?`/${slug}`:''}${url.includes('#')?`#${url.split('#').pop()}`:''}`}
   const inline=(s:string)=>s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(_m,a,u)=>`<img src="${rewrite(u)}" alt="${a}" loading="lazy" />`).replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_m,a,u)=>`<a href="${rewrite(u)}">${a}</a>`).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
   const out:string[]=[]; let para:string[]=[], list:string[]=[], listType='ul', code:string[]=[], inCode=false, inTable=false, tableHasBody=false
   const flush=()=>{if(para.length)out.push(`<p>${inline(para.join(' '))}</p>`);para=[]}
