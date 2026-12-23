@@ -1,4 +1,4 @@
-const apiBase = (process.env.CREDVAULT_API_URL || 'https://credvault.net/api').replace(/\/+$/, '')
+import { getServerApiBase } from '@/lib/server-api-url'
 const allowedPaths = [
   /^auth\/(?:signin|signup|verify-mfa|profile|logout|plan-choice|forgot-password|reset-password)$/,
   /^billing\/(?:account|usage\/current|usage\/history|estimate|invoices|payment-methods|payment-methods\/authorize|payment-methods\/verify|credits\/purchase|pragma\/credits\/auto-reload)$/,
@@ -25,6 +25,8 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
   if (!allowedPaths.some((pattern) => pattern.test(upstreamPath))) {
     return Response.json({ error: 'This Pragma service route is not available.' }, { status: 404 })
   }
+  const apiBase = getServerApiBase()
+  if (!apiBase) return Response.json({ error: 'Pragma account services are not configured.' }, { status: 503 })
   const headers = new Headers({ Accept: request.headers.get('accept') || 'application/json' })
   for (const name of ['authorization', 'content-type']) {
     const value = request.headers.get(name)
@@ -46,7 +48,7 @@ async function proxy(request: Request, context: { params: Promise<{ path: string
       },
     })
   } catch {
-    return Response.json({ error: 'CredVault services are temporarily unavailable.' }, { status: 502 })
+    return Response.json({ error: 'Pragma account services are temporarily unavailable.' }, { status: 502 })
   }
 }
 

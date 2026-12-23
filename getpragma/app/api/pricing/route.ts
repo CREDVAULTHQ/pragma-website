@@ -1,8 +1,10 @@
 export const dynamic = 'force-dynamic'
 
-const apiBase = (process.env.CREDVAULT_API_URL || 'https://credvault.net/api').replace(/\/+$/, '')
+import { getServerApiBase } from '@/lib/server-api-url'
 
 export async function GET(request: Request) {
+  const apiBase = getServerApiBase()
+  if (!apiBase) return Response.json({ success: false, error: 'Pragma pricing is not configured.' }, { status: 503, headers: { 'Cache-Control': 'private, no-store' } })
   const headers = new Headers({ Accept: 'application/json' })
   const forwardedFor = request.headers.get('x-forwarded-for')
   if (forwardedFor) headers.set('x-forwarded-for', forwardedFor)

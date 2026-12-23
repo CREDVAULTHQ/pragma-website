@@ -16,7 +16,7 @@ Pragma includes a developer referral program so you can invite other developers 
 
 ## What You Should Know When Referring
 
-- Share your personal referral link from Pragma Settings → Referrals, or from [credvault.net/pragma/referrals](/pragma/referrals).
+- Share your personal referral link from Pragma Settings → Referrals, or from your [Get Pragma workspace](/workspace/referrals).
 - Referred users should create a real account and use Pragma meaningfully.
 - There is a **6-week trust period**. You may unlock referral access early from the referrals page, but rewards are still reviewed before approval.
 - Merch unlocks at fixed qualifying-referral counts (for example **10 → T-shirt**, **75 → Hydro Flask**, **100 → backpack**).
