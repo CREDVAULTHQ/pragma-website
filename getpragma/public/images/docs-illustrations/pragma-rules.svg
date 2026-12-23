@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma agent rules">
+  <title>Pragma agent rules</title>
+  <path d="M34 16h60v44H34z" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M44 28L84 28" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+  <path d="M44 36L78 36" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+  <path d="M44 44L84 44" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+  <path d="M44 52L70 52" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+  <circle cx="90" cy="22" r="6" fill="var(--docs-illustration-ink, #141413)" />
+  <path d="M87 22L90 25" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+  <path d="M90 25L95 18" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.4" stroke-linecap="round" fill="none" />
+</svg>

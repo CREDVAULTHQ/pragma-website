@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma updates">
+  <title>Pragma updates</title>
+  <path d="M64 16c16 0 28 12 28 28" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M64 56c-16 0-28-12-28-28" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M84 28L92 44" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path d="M92 44L76 40" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path d="M44 44L36 28" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path d="M36 28L52 32" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <circle cx="64" cy="36" r="4" fill="var(--docs-illustration-ink, #141413)" />
+</svg>

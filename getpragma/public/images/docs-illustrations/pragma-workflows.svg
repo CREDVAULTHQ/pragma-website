@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma workflows">
+  <title>Pragma workflows</title>
+  <circle cx="28" cy="36" r="7" fill="var(--docs-illustration-ink, #141413)" />
+  <circle cx="64" cy="22" r="7" fill="var(--docs-illustration-ink, #141413)" />
+  <circle cx="64" cy="50" r="7" fill="var(--docs-illustration-ink, #141413)" />
+  <circle cx="100" cy="36" r="7" fill="var(--docs-illustration-ink, #141413)" />
+  <path d="M35 32L57 24" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M35 40L57 48" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M71 24L93 32" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M71 48L93 40" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+</svg>

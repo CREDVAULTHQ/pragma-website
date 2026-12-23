@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma download and install">
+  <title>Pragma download and install</title>
+  <path d="M40 16h48v40H40z" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M40 26L88 26" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M64 32L64 48" stroke="var(--docs-illustration-ink, #141413)" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M56 42L64 50" stroke="var(--docs-illustration-ink, #141413)" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M72 42L64 50" stroke="var(--docs-illustration-ink, #141413)" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M52 56L76 56" stroke="var(--docs-illustration-ink, #141413)" stroke-width="2" stroke-linecap="round" fill="none" />
+</svg>
