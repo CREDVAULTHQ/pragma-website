@@ -22,3 +22,17 @@ Copy `.env.example` to `.env.local` when deploying to a different host. The defa
 ## Local development
 
 Use Node.js 20.9 or newer, install dependencies with the package manager of choice, then run `npm run dev`. The site has not yet been installed, previewed, or deployed.
+
+## Docs authoring
+
+Docs live in `content/docs/*.md` and are registered in `lib/pragma-docs.ts` (`entries`). The renderer is a small custom markdown converter, so only this subset renders correctly:
+
+- headings `#`, `##`, `###` (no h4+)
+- paragraphs, `---` rules
+- unordered and ordered lists (no nesting, no task lists)
+- tables with header separator rows
+- fenced code blocks
+- raw HTML lines (used for the hero illustration block)
+- inline: `**bold**`, `*italic*`, `` `code` ``, `[links](...)`, `![images](...)`
+
+Avoid blockquotes, nested lists, task lists, strikethrough and headings deeper than h3 - they will render wrong. Legacy links of the form `/docs/features/pragma-<name>` are rewritten via the `aliases` map in `lib/pragma-docs.ts`; add an alias there when renaming a page.
