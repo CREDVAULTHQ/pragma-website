@@ -54,12 +54,12 @@ If a prompt conflicts with a rule, treat rules as standing policy and clarify in
 
 1. Rules improve consistency across sessions.
 2. Too many vague rules confuse the agent — fewer clear rules work better.
-3. Pair rules with [codebase context](/docs/features/pragma-codebase-context) so the agent sees the right files.
-4. For tool access, configure [MCP servers](/docs/features/pragma-mcp) separately.
+3. Pair rules with [codebase context](/docs/project-context) so the agent sees the right files.
+4. For tool access, configure [MCP servers](/docs/mcp) separately.
 
 ## Related Pages
 
-- [Pragma AI Agent](/docs/features/pragma-ai-agent)
-- [Codebase Context](/docs/features/pragma-codebase-context)
-- [Pragma MCP Servers](/docs/features/pragma-mcp)
-- [Pragma Settings](/docs/features/pragma-settings)
+- [Pragma AI Agent](/docs/ai-agent)
+- [Codebase Context](/docs/project-context)
+- [Pragma MCP Servers](/docs/mcp)
+- [Pragma Settings](/docs/settings)

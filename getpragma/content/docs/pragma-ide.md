@@ -14,7 +14,7 @@ description: Pragma is an agentic development environment born out of the termin
 
 ## Download Formats
 
-Current public installer formats are a macOS DMG, a Windows x64 installer, and an x86_64 Linux AppImage. Debian and RPM packages and ARM Linux builds are not currently available. See [Pragma Download & Install](/docs/features/pragma-download-install) for the installation steps.
+Current public installer formats are a macOS DMG, a Windows x64 installer, and an x86_64 Linux AppImage. Debian and RPM packages and ARM Linux builds are not currently available. See [Pragma Download & Install](/docs/install) for the installation steps.
 
 ---
 
@@ -54,19 +54,19 @@ Pragma has more than one feature area. Use the dedicated pages below when you wa
 
 | Area | Page |
 |---|---|
-| Installers and operating systems | [Download & Install](/docs/features/pragma-download-install) |
-| CredVault login and account access | [Sign In & Account](/docs/features/pragma-auth) |
-| Built-in coding assistant | [AI Agent](/docs/features/pragma-ai-agent) |
-| Shells, panes, history, and remote sessions | [Terminal](/docs/features/pragma-terminal) |
-| Smart command bar and suggestions | [Pragma Input](/docs/features/pragma-input) |
-| File tree, editing, search, and diffs | [Editor](/docs/features/pragma-editor) |
-| Files, imports, folders, and sharing | [Pragma Drive](/docs/features/pragma-drive) |
-| Diff review and comments | [Code Review](/docs/features/pragma-code-review) |
-| Servers, SSH, WSL, and remote sessions | [Remote & SSH](/docs/features/pragma-remote-ssh) |
-| API keys and environment variables | [Secrets](/docs/features/pragma-secrets) |
-| Repeatable development tasks | [Workflows](/docs/features/pragma-workflows) |
-| Appearance, privacy, teams, MCP, and AI controls | [Settings](/docs/features/pragma-settings) |
-| Release channels and app updates | [Updates](/docs/features/pragma-updates) |
+| Installers and operating systems | [Download & Install](/docs/install) |
+| CredVault login and account access | [Sign In & Account](/docs/account) |
+| Built-in coding assistant | [AI Agent](/docs/ai-agent) |
+| Shells, panes, history, and remote sessions | [Terminal](/docs/terminal) |
+| Smart command bar and suggestions | [Pragma Input](/docs/input) |
+| File tree, editing, search, and diffs | [Editor](/docs/editor) |
+| Files, imports, folders, and sharing | [Pragma Drive](/docs/drive) |
+| Diff review and comments | [Code Review](/docs/code-review) |
+| Servers, SSH, WSL, and remote sessions | [Remote & SSH](/docs/remote-ssh) |
+| API keys and environment variables | [Secrets](/docs/secrets) |
+| Repeatable development tasks | [Workflows](/docs/workflows) |
+| Appearance, privacy, teams, MCP, and AI controls | [Settings](/docs/settings) |
+| Release channels and app updates | [Updates](/docs/updates) |
 
 ### AI Agent
 

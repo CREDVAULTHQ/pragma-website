@@ -35,10 +35,10 @@ Notifications exist so you do not have to stare at the terminal for every long t
 
 - Enable notifications when you run long builds, installs, or agent jobs
 - Keep the app authorized in OS notification settings
-- Pair with [session restoration](/docs/features/pragma-session-restoration) so you can return to the right work after stepping away
+- Pair with [session restoration](/docs/session-restoration) so you can return to the right work after stepping away
 
 ## Related Pages
 
-- [Pragma Terminal](/docs/features/pragma-terminal)
-- [Pragma Settings](/docs/features/pragma-settings)
-- [Pragma Session Restoration](/docs/features/pragma-session-restoration)
+- [Pragma Terminal](/docs/terminal)
+- [Pragma Settings](/docs/settings)
+- [Pragma Session Restoration](/docs/session-restoration)

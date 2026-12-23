@@ -38,7 +38,7 @@ Too much sensitive context → unnecessary exposure.
 ## What You Should Know
 
 1. **You control the workspace.** Only open or index projects you are comfortable sharing with the agent features you enabled.
-2. **Secrets stay out of context when possible.** Prefer [Pragma Secrets](/docs/features/pragma-secrets) over pasting keys into prompts.
+2. **Secrets stay out of context when possible.** Prefer [Pragma Secrets](/docs/secrets) over pasting keys into prompts.
 3. **Rules + context work together.** Rules say *how* to behave; context shows *what* the project looks like.
 4. **Large monorepos** may need narrower scope (active package / folder) for better results.
 
@@ -51,7 +51,7 @@ Too much sensitive context → unnecessary exposure.
 
 ## Related Pages
 
-- [Pragma AI Agent](/docs/features/pragma-ai-agent)
-- [Agent Rules](/docs/features/pragma-rules)
-- [Pragma MCP Servers](/docs/features/pragma-mcp)
-- [Pragma Privacy & Telemetry](/docs/features/pragma-privacy)
+- [Pragma AI Agent](/docs/ai-agent)
+- [Agent Rules](/docs/agent-rules)
+- [Pragma MCP Servers](/docs/mcp)
+- [Pragma Privacy & Telemetry](/docs/privacy)

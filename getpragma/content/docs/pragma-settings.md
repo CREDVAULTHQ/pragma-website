@@ -40,20 +40,20 @@ AI settings control model selection, autonomy, external providers, and how the a
 
 Related docs:
 
-- [Pragma AI Agent](/docs/features/pragma-ai-agent)
-- [Codebase Context](/docs/features/pragma-codebase-context)
-- [Agent Rules](/docs/features/pragma-rules)
-- [MCP Servers](/docs/features/pragma-mcp)
+- [Pragma AI Agent](/docs/ai-agent)
+- [Codebase Context](/docs/project-context)
+- [Agent Rules](/docs/agent-rules)
+- [MCP Servers](/docs/mcp)
 
 ## Privacy
 
 Privacy settings explain what data is used for AI, diagnostics, crash reporting, and telemetry. Users should be able to understand what is local and what may be sent to backend services.
 
-See [Pragma Privacy & Telemetry](/docs/features/pragma-privacy).
+See [Pragma Privacy & Telemetry](/docs/privacy).
 
 ## MCP Servers
 
-MCP settings let users connect trusted tools the agent can call. See [Pragma MCP Servers](/docs/features/pragma-mcp).
+MCP settings let users connect trusted tools the agent can call. See [Pragma MCP Servers](/docs/mcp).
 
 ## Settings Sync
 
@@ -77,7 +77,7 @@ What users should know:
 
 ## Related Pages
 
-- [Pragma Referrals](/docs/features/pragma-referrals)
-- [Pragma Notifications](/docs/features/pragma-notifications)
-- [Pragma Session Restoration](/docs/features/pragma-session-restoration)
-- [Pragma Terminal](/docs/features/pragma-terminal)
+- [Pragma Referrals](/docs/referrals)
+- [Pragma Notifications](/docs/notifications)
+- [Pragma Session Restoration](/docs/session-restoration)
+- [Pragma Terminal](/docs/terminal)

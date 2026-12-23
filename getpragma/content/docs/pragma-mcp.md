@@ -32,7 +32,7 @@ Some setups support **file-based MCP servers** (config living with your project 
 ## What You Should Know Before Enabling A Server
 
 - **Scope:** Only enable tools you trust with the current workspace.
-- **Secrets:** Do not hard-code API keys in prompts. Use [Pragma Secrets](/docs/features/pragma-secrets) or environment variables.
+- **Secrets:** Do not hard-code API keys in prompts. Use [Pragma Secrets](/docs/secrets) or environment variables.
 - **Autonomy:** Higher agent autonomy + powerful MCP tools can make larger changes. Start with ask-first mode until you trust the setup.
 - **Audit:** If something unexpected happens, disable the server and review recent agent actions.
 
@@ -48,7 +48,7 @@ Keep MCP config out of public forks if it contains private endpoints or credenti
 
 ## Related Pages
 
-- [Pragma AI Agent](/docs/features/pragma-ai-agent)
-- [Agent Rules](/docs/features/pragma-rules)
-- [Codebase Context](/docs/features/pragma-codebase-context)
-- [Pragma Settings](/docs/features/pragma-settings)
+- [Pragma AI Agent](/docs/ai-agent)
+- [Agent Rules](/docs/agent-rules)
+- [Codebase Context](/docs/project-context)
+- [Pragma Settings](/docs/settings)
