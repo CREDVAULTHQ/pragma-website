@@ -9,7 +9,7 @@ The Pragma IDE guides in this documentation cover the desktop app. The rest of t
 
 ## Account and sign-in
 
-A Pragma account is a CredVault account. Sign in and manage it at [credvault.net](https://credvault.net).
+Pragma sign-in uses your CredVault account - you do not need a separate Pragma-only account. Sign in and manage it at [credvault.net](https://credvault.net).
 
 ## Pricing and billing
 

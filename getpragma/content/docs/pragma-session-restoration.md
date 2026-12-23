@@ -28,18 +28,18 @@ Exact behavior can differ for local shells, SSH sessions, and cloud agent enviro
 
 1. **Restoration is convenience, not a backup system.** Important work still belongs in git and durable storage.
 2. **Remote sessions** may need to reconnect; restoration cannot invent a live SSH connection if the host is down.
-3. **Privacy:** restored session data is for your account/machine workflow — review [privacy](/docs/features/pragma-privacy) if you share a machine.
+3. **Privacy:** restored session data is for your account/machine workflow — review [privacy](/docs/privacy) if you share a machine.
 4. If restoration surprises you (wrong folder, stale tab), disable the feature, restart once, then re-enable after confirming settings.
 
 ## Tips
 
 - Commit or stash before risky restarts
-- For remote work, prefer documented [Remote & SSH](/docs/features/pragma-remote-ssh) reconnect flow
-- Use [Pragma Drive](/docs/features/pragma-drive) for files that must survive across devices
+- For remote work, prefer documented [Remote & SSH](/docs/remote-ssh) reconnect flow
+- Use [Pragma Drive](/docs/drive) for files that must survive across devices
 
 ## Related Pages
 
-- [Pragma Terminal](/docs/features/pragma-terminal)
-- [Pragma Remote & SSH](/docs/features/pragma-remote-ssh)
-- [Pragma Settings](/docs/features/pragma-settings)
-- [Pragma Privacy & Telemetry](/docs/features/pragma-privacy)
+- [Pragma Terminal](/docs/terminal)
+- [Pragma Remote & SSH](/docs/remote-ssh)
+- [Pragma Settings](/docs/settings)
+- [Pragma Privacy & Telemetry](/docs/privacy)
