@@ -49,9 +49,9 @@ When you use Comp / the Pragma AI agent:
 
 See also:
 
-- [Pragma AI Agent](/docs/features/pragma-ai-agent)
-- [Codebase Context](/docs/features/pragma-codebase-context)
-- [Pragma Secrets](/docs/features/pragma-secrets)
+- [Pragma AI Agent](/docs/ai-agent)
+- [Codebase Context](/docs/project-context)
+- [Pragma Secrets](/docs/secrets)
 
 ## Controls In Settings
 
@@ -70,6 +70,6 @@ In **Settings → Privacy** you can typically:
 
 ## Related Pages
 
-- [Pragma Settings](/docs/features/pragma-settings)
-- [Pragma Sign In & Account](/docs/features/pragma-auth)
-- [Authentication & Security](/docs/features/auth)
+- [Pragma Settings](/docs/settings)
+- [Pragma Sign In & Account](/docs/account)
+- [Authentication & Security](/docs/account)
