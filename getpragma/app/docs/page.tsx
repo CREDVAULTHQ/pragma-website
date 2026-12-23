@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { docs } from '@/lib/pragma-docs'
 
+export const metadata = { title: 'Documentation', description: 'Guides for the Pragma desktop IDE: terminal, editor, AI agent, settings, and more.' }
+
 const groups = [...new Set(docs.map((doc) => doc.group))]
 export default function DocumentationHome() {
   return <div className="docs-home">
