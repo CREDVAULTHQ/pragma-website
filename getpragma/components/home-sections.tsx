@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { companyLogos, builderStories } from './home-data'
 
-const appUrl = process.env.NEXT_PUBLIC_PRAGMA_APP_URL || 'https://credvault.net'
+const appUrl = process.env.NEXT_PUBLIC_PRAGMA_APP_URL || 'https://getpragma.net'
 const prompt = 'Explore this project and help me add validation to the signup form.'
 const steps = [
   ['Understand the project', 'Inspect the form and its existing validation.'],

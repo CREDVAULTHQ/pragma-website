@@ -39,7 +39,7 @@ export function getDocsSearchIndex() {
 export function headingsFor(content: string) { return content.split('\n').flatMap(line => { const m=line.match(/^(#{2,3})\s+(.+)$/); if (!m) return []; const title=m[2].replace(/[`*_]/g,''); return [{title,id:title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),level:m[1].length}] }) }
 export function markdownToHtml(markdown: string) {
   const aliases: Record<string,string> = {'ide':'','download-install':'install','auth':'account','codebase-context':'project-context','rules':'agent-rules'}
-  const rewrite=(url:string)=>{if(url.startsWith('https://credvault.net/download'))return url.replace('https://credvault.net','');const m=url.match(/\/docs\/features\/pragma-([^/#?]+)/); if(!m)return url; const slug=aliases[m[1]]??m[1]; return `/docs${slug?`/${slug}`:''}${url.includes('#')?`#${url.split('#').pop()}`:''}`}
+  const rewrite=(url:string)=>{if(url.startsWith('https://getpragma.net/download'))return url.replace('https://getpragma.net','');const m=url.match(/\/docs\/features\/pragma-([^/#?]+)/); if(!m)return url; const slug=aliases[m[1]]??m[1]; return `/docs${slug?`/${slug}`:''}${url.includes('#')?`#${url.split('#').pop()}`:''}`}
   const inline=(s:string)=>s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(_m,a,u)=>`<img src="${rewrite(u)}" alt="${a}" loading="lazy" />`).replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_m,a,u)=>`<a href="${rewrite(u)}">${a}</a>`).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
   const out:string[]=[]; let para:string[]=[], list:string[]=[], listType='ul', code:string[]=[], inCode=false, inTable=false, tableHasBody=false
   const flush=()=>{if(para.length)out.push(`<p>${inline(para.join(' '))}</p>`);para=[]}

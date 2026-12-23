@@ -17,7 +17,7 @@ Standalone Next.js App Router marketing site for Pragma. This project is separat
 
 ## Configuration
 
-Copy `.env.example` to `.env.local` when deploying to a different host. The default API and application URLs point to `https://credvault.net`.
+Copy `.env.example` to `.env.local` and set `PRAGMA_BACKEND_API_URL` to the live account and release API before deploying. The public Pragma site and account pages use `https://getpragma.net`; account records and billing still come from the configured backend service.
 
 ## Local development
 

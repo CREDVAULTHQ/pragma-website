@@ -9,7 +9,6 @@ import { pragmaApi, savePragmaSession } from '@/lib/pragma-api'
 
 type AuthMode = 'signin' | 'signup'
 type PlanChoice = 'free' | 'starter' | 'team' | 'payg' | 'enterprise'
-const apiBase = (process.env.NEXT_PUBLIC_CREDVAULT_API_URL || 'https://credvault.net/api').replace(/\/+$/, '')
 const validPlans = new Set<PlanChoice>(['free', 'starter', 'team', 'payg', 'enterprise'])
 
 function planTitle(plan: PlanChoice, tier: string) {
@@ -129,7 +128,7 @@ export function AuthExperience({ mode, plan: initialPlan, tier: initialTier, err
   }
 
   function startProvider(provider: 'google' | 'github') {
-    const url = new URL(`${apiBase}/auth/${provider}`)
+    const url = new URL(`/api/oauth/${provider}`, window.location.origin)
     url.searchParams.set('getpragma', '1')
     url.searchParams.set('mode', mode)
     url.searchParams.set('redirect', '/auth/callback')
@@ -137,7 +136,7 @@ export function AuthExperience({ mode, plan: initialPlan, tier: initialTier, err
     if (referralCode) url.searchParams.set('ref', referralCode)
     if (plan) url.searchParams.set('plan', plan)
     if (plan === 'starter') url.searchParams.set('tier', tier)
-    window.location.assign(url.toString())
+    window.location.href = `${url.pathname}${url.search}`
   }
 
   const heading = mfa ? 'Verify it’s you' : mode === 'signup' ? 'Create your Pragma account' : 'Welcome to Pragma'

@@ -23,16 +23,16 @@ Current public installer formats are a macOS DMG, a Windows x64 installer, and a
 Pragma runs natively on all major operating systems. Pick yours and get started.
 
 <div class="os-download-grid">
-  <a href="https://credvault.net/download?os=macos" class="os-card">
-    <img src="/images/macos.svg" alt="macOS" />
+  <a href="/download" class="os-card">
+    <img src="/platform-icons/macos.svg" alt="macOS" />
     <span>macOS</span>
   </a>
-  <a href="https://credvault.net/download?os=windows" class="os-card">
-    <img src="/images/windows.svg" alt="Windows" />
+  <a href="/download" class="os-card">
+    <img src="/platform-icons/windows.svg" alt="Windows" />
     <span>Windows</span>
   </a>
-  <a href="https://credvault.net/download?os=linux" class="os-card">
-    <img src="/images/linux.svg" alt="Linux" />
+  <a href="/download" class="os-card">
+    <img src="/platform-icons/linux.svg" alt="Linux" />
     <span>Linux</span>
   </a>
 </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-const appUrl = process.env.NEXT_PUBLIC_PRAGMA_APP_URL || 'https://credvault.net'
+const appUrl = process.env.NEXT_PUBLIC_PRAGMA_APP_URL || 'https://getpragma.net'
 
 export function SiteFooter() {
   return <footer className="site-footer">
