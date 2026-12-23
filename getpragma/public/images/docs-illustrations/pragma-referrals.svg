@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma referrals">
+  <title>Pragma referrals</title>
+  <circle cx="40" cy="36" r="10" fill="var(--docs-illustration-ink, #141413)" />
+  <circle cx="88" cy="36" r="10" fill="var(--docs-illustration-ink, #141413)" />
+  <path d="M50 36L78 36" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  <path d="M72 30L78 36" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path d="M72 42L78 36" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <circle cx="40" cy="36" r="3" fill="var(--docs-illustration-ink, #141413)" />
+  <circle cx="88" cy="36" r="3" fill="var(--docs-illustration-ink, #141413)" />
+</svg>

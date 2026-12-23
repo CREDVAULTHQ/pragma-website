@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" fill="none" overflow="visible" role="img" aria-label="Pragma privacy">
+  <title>Pragma privacy</title>
+  <path d="M64 14l28 10v14c0 16-12 26-28 30-16-4-28-14-28-30V24L64 14z" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="64" cy="34" r="5" fill="var(--docs-illustration-ink, #141413)" />
+  <path d="M64 39L64 48" stroke="var(--docs-illustration-ink, #141413)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+</svg>

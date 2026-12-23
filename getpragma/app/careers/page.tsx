@@ -1,0 +1,4 @@
+import Image from 'next/image'
+import Link from 'next/link'
+export const metadata = { title: 'Careers at CredVault' }
+export default function CareersPage() { return <><header className="page-hero"><p className="eyebrow">CAREERS / CREDVAULT</p><h1>Bring your craft to useful technology.</h1><p>We bring together people who care about thoughtful engineering, secure systems, and products that solve real problems. Explore current roles through CredVault.</p></header><Image className="page-hero-image" src="/images/pragma-1.jpg" alt="Developer at work in a dark studio" width={928} height={1392} /><section className="page-body"><p className="text-callout">Open roles are maintained by CredVault’s careers page so listings stay current.</p><p><Link className="button button-dark" href="https://credvault.net/careers">View CredVault careers ↗</Link></p></section></> }
